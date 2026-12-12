@@ -1,6 +1,6 @@
 # Mods Zomboid 42.21
 
-Installe les quatorze mods du serveur pour **Project Zomboid 42.21.0**. L’installateur récupère les fichiers publiés par leurs auteurs via Steam Workshop et les compare aux versions du serveur avant de les copier. Il installe aussi le correctif de carte et adapte le HUD de statistiques à la 42.21, avec la mémorisation des barres masquées.
+Installe les 27 mods du serveur pour **Project Zomboid 42.21.0**. L’installateur récupère les fichiers publiés par leurs auteurs via Steam Workshop et les compare aux versions du serveur avant de les copier. Il installe aussi le correctif de carte et adapte le HUD de statistiques à la 42.21, avec la mémorisation des barres masquées.
 
 ## Installation sur Windows
 
@@ -32,5 +32,18 @@ Si le Workshop fournit une nouvelle version d’un mod, le script signale une di
 - [Pallontras Melee Weapons](https://steamcommunity.com/sharedfiles/filedetails/?id=3775929564)
 - [Zombita Overhaul Melee Weapons](https://steamcommunity.com/sharedfiles/filedetails/?id=3811410515)
 - [Medieval Z](https://steamcommunity.com/sharedfiles/filedetails/?id=3661164291)
+- [Aegis Admin Panel](https://steamcommunity.com/sharedfiles/filedetails/?id=3766508989)
+- [Server Shop](https://steamcommunity.com/sharedfiles/filedetails/?id=3638990871)
+- [Safehouse Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3815263299)
+- [that DAMN Library](https://steamcommunity.com/sharedfiles/filedetails/?id=3171167894)
+- [Ford Falcon 1973](https://steamcommunity.com/sharedfiles/filedetails/?id=3490370700)
+- [Ford Mustang 1969](https://steamcommunity.com/sharedfiles/filedetails/?id=3756938756)
+- [Ford Ranger 1991](https://steamcommunity.com/sharedfiles/filedetails/?id=3539691958)
+- [Ford Escort 1970](https://steamcommunity.com/sharedfiles/filedetails/?id=3670063857)
+- [NeatUI Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3508537032)
+- [Common Sense](https://steamcommunity.com/sharedfiles/filedetails/?id=3750253491)
+- [Better Sorting](https://steamcommunity.com/sharedfiles/filedetails/?id=3413005308)
+- [Has Been Read](https://steamcommunity.com/sharedfiles/filedetails/?id=2544353492)
+- [Multiplayer Bug Fixes](https://steamcommunity.com/sharedfiles/filedetails/?id=3627047348)
 
 Les fichiers des auteurs arrivent directement du Workshop. [Règles de The Indie Stone](https://projectzomboid.com/blog/modding-policy/)
