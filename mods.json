@@ -6722,7 +6722,7 @@
         },
         {
           "path": "common/media/lua/client/statsClient.lua",
-          "sha256": "ec0b23a763d58628a99646356efe59e4bc05a02b0aadd339a0e479a7bd917500"
+          "sha256": "6d6503b59487160d8829b098a8cfdb3518c4832d4347c7d1985c3c5cdcc271ac"
         },
         {
           "path": "common/media/lua/shared/Translate/EN/IG_UI_EN.txt",
@@ -6735,6 +6735,16 @@
         {
           "path": "common/mod.info",
           "sha256": "1094a9b627c9bed75113e6705ba04b529a8b72a36f450d9672522686e53a187e"
+        }
+      ],
+      "visibilityFix": [
+        {
+          "before": "        end\r\n    end\r\n    \r\n    ModData.add(MOD_ID, config)\r\n    ModData.transmit(MOD_ID)\r\nend\r\n\r\n-- Função expandida para carregar a configuração\r\nlocal function loadConfig()\r\n    local config = ModData.get(MOD_ID)\r\n",
+          "after": "        end\r\n    end\r\n    \r\n    ModData.add(MOD_ID, config)\r\n    ModData.transmit(MOD_ID)\r\n\r\n    -- ModData ne revient pas du serveur a la reconnexion : on garde les barres cachees dans Zomboid\\Lua\r\n    local writer = statsUI and getFileWriter(\"StatsUI_hidden.txt\", true, false)\r\n    if writer then\r\n        for _, bar in pairs(statsUI.bars) do\r\n            if not bar.visible and not bar.independentPanel then writer:writeln(bar.name) end\r\n        end\r\n        writer:close()\r\n    end\r\nend\r\n\r\n-- Função expandida para carregar a configuração\r\nlocal function loadConfig()\r\n    local config = ModData.get(MOD_ID)\r\n"
+        },
+        {
+          "before": "                end\r\n            end\r\n            \r\n            statsUI:recalcHeight()\r\n        end\r\n    end\r\nend\r\n\r\n-- Classe para a janela de configuração de tecla\r\nKeyBindWindow = ISPanel:derive(\"KeyBindWindow\")\r\n",
+          "after": "                end\r\n            end\r\n            \r\n            statsUI:recalcHeight()\r\n        end\r\n    end\r\n\r\n    local reader = statsUI and getFileReader(\"StatsUI_hidden.txt\", false)\r\n    if reader then\r\n        local hidden = {}\r\n        local line = reader:readLine()\r\n        while line do\r\n            hidden[line] = true\r\n            line = reader:readLine()\r\n        end\r\n        reader:close()\r\n        for _, bar in pairs(statsUI.bars) do\r\n            if not bar.independentPanel then bar.visible = not hidden[bar.name] end\r\n        end\r\n        statsUI:recalcHeight()\r\n    end\r\nend\r\n\r\n-- Classe para a janela de configuração de tecla\r\nKeyBindWindow = ISPanel:derive(\"KeyBindWindow\")\r\n"
         }
       ]
     },
@@ -6819,6 +6829,4222 @@
         {
           "path": "mod.info",
           "sha256": "759d936afe96763e116c640796a0fcdae245a1f10cf6d6577d52dbd30e0936ea"
+        }
+      ]
+    },
+    {
+      "id": "PWPN_by_Slobodskoy",
+      "folder": "PWPN",
+      "workshop": "3775929564",
+      "source": "PWPN",
+      "files": [
+        {
+          "path": "42/icon.png",
+          "sha256": "309a0e67d21bac9d5ab20bffcbef865f3ae55d6ba09d6f04ce402c2b59675589"
+        },
+        {
+          "path": "42/media/lua/client/PWPNRecipeLearning.lua",
+          "sha256": "845a8ab03b530ee8bffe5432bf316ae1b99357afef4be7d22e65a34bb4c8022f"
+        },
+        {
+          "path": "42/media/lua/server/Recipes_PWPN_OnCreate.lua",
+          "sha256": "467e4367bec73372366f8ac354b9c6e046997e8987b8b75c043739334c507cfa"
+        },
+        {
+          "path": "42/media/lua/server/items/PWPNProceduralDistributions.lua",
+          "sha256": "894757a114108041942417cecc1100aaa913ef5ff8f7a22cf9267ed1ea7eec38"
+        },
+        {
+          "path": "42/media/lua/server/items/PWPNTacticalDistributions.lua",
+          "sha256": "3e31b9581e7673322d55e10d018809927fa0e995d57ff2d435749056ab64fd30"
+        },
+        {
+          "path": "42/media/lua/shared/Definitions/PWPNAttachedWeaponsDefinitions.lua",
+          "sha256": "6991b9c3c29d1a84ff59a8951b4fb7ba053e85656567bb7adcdcdbed52690cb2"
+        },
+        {
+          "path": "42/media/lua/shared/Items/PWPNOnBreak.lua",
+          "sha256": "a8b480e1f49c2261ad5b3dbfba3610ea4b5e127a1e08212c4c0b3bd92ca8d2d9"
+        },
+        {
+          "path": "42/media/lua/shared/Items/PWPNTacticalOnBreak.lua",
+          "sha256": "d891c4015dcf447560ef9a017048b7327d8c977547d8ce0bb1c2ec4cabdaf015"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/CH/ItemName.json",
+          "sha256": "f8d9edf83f88bf9cb8e6c3f2f5e4aac7041c59db35194138405f7e6ebed08250"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/CH/Recipes.json",
+          "sha256": "dd0e8bbc14495a56f66e4ea83403f754a1610bf32df8d4a2b6db28e27cf81d0d"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/CH/Sandbox.json",
+          "sha256": "ab2e7ee7d5703b95bf6960d6094cb28958a0fd84215e682d330951481dc3754e"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/CN/ItemName.json",
+          "sha256": "b0d696e49ed4575fdb9a3bd67bd89b2fd16cdf0dd87fa213de08c46614d7c986"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/CN/Recipes.json",
+          "sha256": "521aed49af070af61000a91075b4359f82ffd3edf83c40cc030c8e7578a5b4a8"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/CN/Sandbox.json",
+          "sha256": "da889af4d0cb6e23c0dd91a9f8c002f95c9a3478adb1c1ea204cf4e3503c87cc"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/CS/ItemName.json",
+          "sha256": "108e4dac3b921ee30f26ea2ad751b0e70f67017baff9f4f01213eb818cc9493b"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/CS/Recipes.json",
+          "sha256": "419a1e86d2472e38759330e2b1e3a74b34bc4b16af6f7ca143c3f994a5b806a8"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/CS/Sandbox.json",
+          "sha256": "37db7635df88f25e48aab95f50549fe929f41fb3222ff8e043d88b568771fafd"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/DE/ItemName.json",
+          "sha256": "5971b10046b5e5c135d46c2026c63bb2b433bf7e252c8a61918b8df9f30ab0d6"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/DE/Recipes.json",
+          "sha256": "d72aec409d415f11dccc1631a1b2b78198320892f47caeb57853e4112cc2f67c"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/DE/Sandbox.json",
+          "sha256": "087f98b5b76c3b8f1cf8515b0ac50d5ee7560c6e4019070476846575a5cccf4b"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/EN/ItemName.json",
+          "sha256": "3c0f935856514307141b540ba230a57e39d6ee6415903e8ea2928a852e6e54e1"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/EN/Recipes.json",
+          "sha256": "e858cd886ffb472ab279de956ec800c384c536ad2232ead063b89e7bd7d3b2ac"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/EN/Sandbox.json",
+          "sha256": "cea4f2dfc32dad504aaecb059979a4bc5e6a824004f97e652d33c346c50f8ea4"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/ES/ItemName.json",
+          "sha256": "ff44551b285d0246c3adf659b868d6c11aa01fd599fe15ebf875c4ce818b5a46"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/ES/Recipes.json",
+          "sha256": "0b76f617c3a5713690af331634e1d0dafd9283ae4d08140d1b01cdafeea7e35e"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/ES/Sandbox.json",
+          "sha256": "255010b322a0310bd54c88b42aa20cb066736634be34187961939af83b59066b"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/FR/ItemName.json",
+          "sha256": "96d65274a41b4b8b172aef875bcb9a609d229a8abf8ec2c8f7b7cb5f6cfaf06c"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/FR/Recipes.json",
+          "sha256": "57854706617202c2217b20224b02c688dac942307957ba1547fe0d8ea505dca2"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/FR/Sandbox.json",
+          "sha256": "7cc84cbe39d8a8157b4a7ef3b6739f36b72c08efb1f6c2aa2a0a99f53c13ba87"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/IT/ItemName.json",
+          "sha256": "29dd581e90902a727ffd38054b11bcbf96a42b1ccf35cdab4bf6d4b9d51dd124"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/IT/Recipes.json",
+          "sha256": "2269f7331ed15f612b9f24517002377df28522cf67a1d4389f6e20b53f927fa2"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/IT/Sandbox.json",
+          "sha256": "9d5b2c34f2b12544d41a5ffe45c4a996d06ae90725efc2d8e5c9579d2618ed51"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/KO/ItemName.json",
+          "sha256": "6fdd49615c18da401aa103adba515043cabb1ca31864313b1ae39a509138fe79"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/KO/Recipes.json",
+          "sha256": "19aca71ad6c703b69c354806ce6da0f326e8764c736aac550dc59bdac9faa018"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/KO/Sandbox.json",
+          "sha256": "c98bdfb78dfc3adf2a59e620d879f06c32ae9fb4f3db52f3f8e1a63273d16f9c"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/PL/ItemName.json",
+          "sha256": "6be6e34e89c9f93751fdcbf69fe27256130337820023da3fd33453fde9210fb6"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/PL/Recipes.json",
+          "sha256": "bc0e575e29cf518bbf48742384fea7d68abcb7c347b66891dc090bf3dbdf861f"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/PL/Sandbox.json",
+          "sha256": "2a5f6cc2ad416d37b414443c093c3b45a5e9167f5b9c4e97ad45aa752a5c6c27"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/PTBR/ItemName.json",
+          "sha256": "0351ce54c7122da433e5388441f4e2827865b7a15f4c54feb38c60401b5c9ff2"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/PTBR/Recipes.json",
+          "sha256": "940bd0c956ed33a13639f20c922dfa69d36f5092df5c98a4c74629d08f6b87d6"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/PTBR/Sandbox.json",
+          "sha256": "fa1ff4cce24a120c35ae22960b951bc8b0fb63384563a8aff2ff3f02b51f7604"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/RU/ItemName.json",
+          "sha256": "5a622fd536ccdcc64f9958ee811262a485384a18acc71d7d8f0913820da01cac"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/RU/Recipes.json",
+          "sha256": "0be009cd7d18ee29e417f058485b8becc391a2878c7b7f493e9f045d87bc35f4"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/RU/Sandbox.json",
+          "sha256": "12bc00e0e4dd0f413aac962cf0d1693dff4101e0a673d3bf64b0a8bc4a8ed3a3"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/TR/ItemName.json",
+          "sha256": "f89e10e7d024fc9d75495252920c5c293050e2e78ec5bbec2455c4c1edb1724e"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/TR/Recipes.json",
+          "sha256": "65f71a39e4be2bae142db90038649a03ba78d37eb6803cbea8257c064b47291f"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/TR/Sandbox.json",
+          "sha256": "2a0de185032af1d4571833e8d49a4aa5dbc9db13e543925286f5f1c013977ea2"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/BroadSword.fbx",
+          "sha256": "912f4febfe4faedc45dc3411df62525312adbf4b91a796c30a0c47d9e7c16c5a"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ForgedCleaver.fbx",
+          "sha256": "3df917e7b649c70e55a6501932ef1cef2e94ffe327b3c666f42fc0d1c3485e59"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ForgedFlangedMace.fbx",
+          "sha256": "3da13a87de4c963f847ed4e578cd3d435288c5ddefe7900617ac6ec2fa5980ee"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ForgedWarAxe.fbx",
+          "sha256": "4d3f2b42203244014f97eea7233a581fc1ec8510b8110ee197d333d696bb5f2f"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/PipeNails.fbx",
+          "sha256": "31167727acdf8f6c166c9c5f1adb76c26ca0abbf31a51cee3156d85385f77a3b"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/PipeSword.fbx",
+          "sha256": "b021a561c1cd3c810cdbb28dd2ddcb484d5a536effdd404d623126217396ab7d"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ScrapHAxe.fbx",
+          "sha256": "16402fda854c15e4b4d1682b5a75a5ab2d6ae42830f485468ec8baa346a17678"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ScrapMace.fbx",
+          "sha256": "9e2715a9074f7e9a7c18f8de61417f19eeae26f2e7d2b5eae9ee97320586a932"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ScrapSword.fbx",
+          "sha256": "c58efe8a8c5dba74bdebd9134c18718b2fd4572ea94adfd7c0e1b7db3637bbc3"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/SharpMetalSheetHatchet.fbx",
+          "sha256": "8630df48ea6bdc100402967028e4df3675b6afb2dc761fc983eab1d05c89c1f8"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/SharpenedMetalSheet.fbx",
+          "sha256": "bbf7eefe74dfc6971f37ce5d154be66aeea2ea922b71ec1405c269cd7b07abdc"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/WoodSword.fbx",
+          "sha256": "631366bc77b048fbab1487cb8d3035aec98b5e9bfe04ce4e9c9433d97efd7d3a"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/pwpn_sapphire/M9Bayonet.x",
+          "sha256": "a30229c7b475e528237ee055f9cf64809d09da7d95c237fb9e9c19ae7db7d9fa"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/pwpn_sapphire/TacticalMachete.x",
+          "sha256": "c39a99956b32a613a10082da327bdeb9803d33896aae395a2c0b8b3c50baec51"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/pwpn_sapphire/Tomahawk.x",
+          "sha256": "bf0ec35d72365f5977f9f430daadd1df4c3bc0d63c074e1ec43da6ebe343d222"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/BucketMace.fbx",
+          "sha256": "902a29a3015ad65702f6f9821aa8a73ea02a40193faca496f0a904e4dd4dba5d"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/CrowbarNails.fbx",
+          "sha256": "c67b10fce3b58002ed43d0b4050055337853cdc06f92a9c82f5836c257be4bd3"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ForgedBattleAxe.fbx",
+          "sha256": "71973d6f9caee2f5c57859cfa2cb579f03e9711f97d991803d179a59e55cfe68"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/LongScrapMace.fbx",
+          "sha256": "ae75cb969a35f98f2e89c0d58930106cc78a510f7a1c677b6b810cf2c3bdcf2a"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/LongSword.fbx",
+          "sha256": "1841f4f1763347dd3afcd5e4039a5c3ba8a4c2a360a69e59e61fd6a5e8308155"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/MetalSpear.fbx",
+          "sha256": "3b586723943fbc7b60c351fc3973b3f7452ef29d521c6115aee342e8d91753d0"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ScrapAxe.fbx",
+          "sha256": "23983e78f1d953b78465fa53e6ef380962fe2dfa6e739b7fe8ae3e8b8ac4fb0d"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/SpearForgedCleaver.fbx",
+          "sha256": "791802ca12b50e3b327bafbd6422aed7cc38a29b6afed251cbc624328d6dbc29"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/SpearSharpenedMetalSheet.fbx",
+          "sha256": "779d975ff06cc2b4c61998ab106910264038bb6d07976d85aad0db326e7d71d9"
+        },
+        {
+          "path": "42/media/sandbox-options.txt",
+          "sha256": "b25527ea5d48a5f87b7257e17798294560badb20658c82e4e012e53157b5188c"
+        },
+        {
+          "path": "42/media/scripts/PWPN_items.txt",
+          "sha256": "21facd77ed8cdece88ee44dd75883d4fe68c760b7a257c7a8f59e67a722d811b"
+        },
+        {
+          "path": "42/media/scripts/PWPN_models.txt",
+          "sha256": "82fee197d835138370beddebd9fd962acf3d6240eef9df8170a5f2eca4188b03"
+        },
+        {
+          "path": "42/media/scripts/PWPN_recipes.txt",
+          "sha256": "b66d0bb62a175d32693996875402c78033b4e4bda6ba88d2d9a4099e50f8374d"
+        },
+        {
+          "path": "42/media/scripts/PWPN_tactical_components.txt",
+          "sha256": "de70b884543e47e03878fccfae75a73b758f5916eb958b5a07f7c7664afcaf23"
+        },
+        {
+          "path": "42/media/scripts/PWPN_tactical_models.txt",
+          "sha256": "2ff62264fabed1531f21af4137862105c6531d2fd9cb0963ec51c9f124ed2a8b"
+        },
+        {
+          "path": "42/media/scripts/PWPN_tactical_recipes.txt",
+          "sha256": "7a9f18742a7e36f67abcb0bdd1baa33df90193ecdb5dc6d7ccb9f528d1c2b0d4"
+        },
+        {
+          "path": "42/media/scripts/PWPN_tactical_weapons.txt",
+          "sha256": "d176ec9e1dea5be3867ea0e311013d90b66693ede4c47950c79db9e604ff66a1"
+        },
+        {
+          "path": "42/media/scripts/PWPN_weapons.txt",
+          "sha256": "ec7dabbbab7af541e37934b2dc63c6065cbb9c866597377ff7feb72ee3c5b205"
+        },
+        {
+          "path": "42/media/textures/Item_BroadSword.png",
+          "sha256": "c8bd7de197255d3f3db36c60b9667afe9091bdda7c51345d2c7af1825c3c1e09"
+        },
+        {
+          "path": "42/media/textures/Item_BucketMace.png",
+          "sha256": "acaebbf950abc9b3436e274f4d811e16bf7d3551a83524a32361272ed4314127"
+        },
+        {
+          "path": "42/media/textures/Item_CrowbarNails.png",
+          "sha256": "1cf68d191d3d87108253aa03bc818e54abb162c158df09fa50b79dc745a39eaf"
+        },
+        {
+          "path": "42/media/textures/Item_ForgedBattleAxe.png",
+          "sha256": "86081082ab318f212a7b46130ef212bb6a81aeb681cf7f1e2c7461e66571968a"
+        },
+        {
+          "path": "42/media/textures/Item_ForgedCleaver.png",
+          "sha256": "a381dffbd3a69d4ab75809cc4dfec748bfd6e47e39176c83d6aedefde3dc99c2"
+        },
+        {
+          "path": "42/media/textures/Item_ForgedFlangedMace.png",
+          "sha256": "41e7826cae8e12c93bfe432d96914bacb0a34002853dc488ff17ae5ec012aa61"
+        },
+        {
+          "path": "42/media/textures/Item_ForgedWarAxe.png",
+          "sha256": "4784012989b33cd46d3a26e16c88ec1a9d11f83a84361001d26a7c32406fe337"
+        },
+        {
+          "path": "42/media/textures/Item_LongScrapMace.png",
+          "sha256": "cf1844f8fa4113e7e5fc1ca0d4c049a079365dbc626b2ac0d5cd0d3b4449bfa8"
+        },
+        {
+          "path": "42/media/textures/Item_LongSword.png",
+          "sha256": "f647864629af2bfd2b43fc2e9ceda9da43fc32b71f73a9e610a3ac77f609766b"
+        },
+        {
+          "path": "42/media/textures/Item_MetalSpear.png",
+          "sha256": "7a67ff4285806a08a5c1722175572d608937da60c91da3e7e44b182964ca9ea4"
+        },
+        {
+          "path": "42/media/textures/Item_PWPNScrapAxe.png",
+          "sha256": "88c8dc05211f144ed17909fb9a4668639c5e845dc29080858c03fb522d15ef7e"
+        },
+        {
+          "path": "42/media/textures/Item_PWPNScrapSword.png",
+          "sha256": "e4f6ccce74e8afc6cf0a5713bfe05b122754519c9720c55a4cc922d2ba3a30b2"
+        },
+        {
+          "path": "42/media/textures/Item_PWPN_Sapphire_M9Bayonet.png",
+          "sha256": "0334375d1921a5ff38a6d559558514f8fe7ad44d038dd99416a2e36890a5b76f"
+        },
+        {
+          "path": "42/media/textures/Item_PWPN_Sapphire_TacticalMachete.png",
+          "sha256": "fa15c90ed0a912c29f55777ab010ac2029e7cf01d008b69c94762e94db13547e"
+        },
+        {
+          "path": "42/media/textures/Item_PWPN_Sapphire_Tomahawk.png",
+          "sha256": "618c2170c41720ab55006d61a8bf6b9d371e1051a738a970bfeaaef7e2689c37"
+        },
+        {
+          "path": "42/media/textures/Item_PipeNails.png",
+          "sha256": "3c93baf8bc886f84ffce7bf8fd692cbe81a82ae9b1993dfe75de5163f442a608"
+        },
+        {
+          "path": "42/media/textures/Item_PipeSword.png",
+          "sha256": "a7724e30ab797a3f690ac9813c7d15c1146988d8df08e3d98bac60ce92f96ead"
+        },
+        {
+          "path": "42/media/textures/Item_ScrapHAxe.png",
+          "sha256": "0ec2319ff2d90ffbf575feb0833eccacca881e06e45c1a2512000c4100bff2e8"
+        },
+        {
+          "path": "42/media/textures/Item_ScrapMace.png",
+          "sha256": "d9c0a8699ac35af46f93dcff52f8d80905a0fb614acc31a704653438d066aa34"
+        },
+        {
+          "path": "42/media/textures/Item_ScrapWeaponsBook.png",
+          "sha256": "b9cfbc262c9b830ce3dea6a9dd146cbf02411327e8e391eea8ab8e7e4d7631d2"
+        },
+        {
+          "path": "42/media/textures/Item_SharpMetalSheetHatchet.png",
+          "sha256": "0ef5a0c17cfdb4112ca4700e11496f9d9358d1cc94e2ab0685c04463fbed358e"
+        },
+        {
+          "path": "42/media/textures/Item_SharpenedMetalSheet.png",
+          "sha256": "fb9d9049c5e099b5dc7d7a12b092452829016acf5d0b5fe84c19f4fcf49835c5"
+        },
+        {
+          "path": "42/media/textures/Item_SpearForgedCleaver.png",
+          "sha256": "9fc3fc1571333b8b559abbd35260fabc3eafa2e7feead8a75e587421317c6534"
+        },
+        {
+          "path": "42/media/textures/Item_SpearSharpenedMetalSheet.png",
+          "sha256": "798868af4a69ab0c78bc935752aa96f9652dbd919c08a3d9c55699e5f209a1fd"
+        },
+        {
+          "path": "42/media/textures/Item_WoodSword.png",
+          "sha256": "066cf378f6bb2ec9916b8dd94c8df19cda9799ab1eaf6c0034a1865c6c5b031d"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/BroadSword.png",
+          "sha256": "5583945e793a2aca5c78b52e3901b4bfb928ce13bc4a726e556d10691ddc6181"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ForgedCleaver.png",
+          "sha256": "0179c12b92412417e74bdcb48cf0de829445374013762364acd27e7c28dacdeb"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ForgedFlangedMace.png",
+          "sha256": "40e27c3d5dd10160ddce2abd76dd2e546f95c6a2496b32a04da77954fb809978"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ForgedWarAxe.png",
+          "sha256": "2adce031280394892f4f35b9eb6116264d4f2f92e27a0ca6e56f4c3344cb7187"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/PipeNails.png",
+          "sha256": "7d5ef4112f034dceaaa741ef4ddf3bec01318b1c31c2838f4173c49aa50a2a7b"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/PipeSword.png",
+          "sha256": "9b5d09d7d33896eb472ef2dfaaeff61b866afa2df467db7cc231051659d86b91"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ScrapHAxe.png",
+          "sha256": "ae354eb4393809f02b6b833a9ab1b1cf538c8a3246f75b744ba39873b594e3f3"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ScrapMace.png",
+          "sha256": "e7c8f1f527426f892d627f98b22c277884a462048794cded9717d67751c669d0"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ScrapSword.png",
+          "sha256": "b249173a3c8529fa7c68fcc11dd0274f93ca5c0c6a28bb9ae2dc8491414c04b0"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/SharpMetalSheetHatchet.png",
+          "sha256": "25ec0078a90b319d4e29216b21156c485bdabf270e76df885791609762c44dcd"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/SharpenedMetalSheet.png",
+          "sha256": "4c2a08a1dcc893a12c00ab1a13c6b68900af3f7b29335a16d7f6f06dfb089c51"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/WoodSword.png",
+          "sha256": "9343e621555fd43a4ebebc94e89c16b9f20b4c64ff8198b74db25c35513a681d"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/pwpn_sapphire/M9Bayonet.png",
+          "sha256": "9ca390cea98fe367ffc9002948367d93a75e2ac4bf1c6032c8d345f9d64f9b51"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/pwpn_sapphire/TacticalMachete.png",
+          "sha256": "2b55212f601227dfca3b5105c4172e64ae9d0db3cbd593fd5e79db4b59465e27"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/pwpn_sapphire/Tomahawk.png",
+          "sha256": "e8900d74b418bd93855a1d32246b4bc01d3d53750a693a3448d335af029d6d7e"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/BucketMace.png",
+          "sha256": "6e71f9263634e9755dcab40a185c34e798ad89a087446cda0885a6d296e34518"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/CrowbarNails.png",
+          "sha256": "c9680f4a378d2205b5f22d9bfea7aaa784da4e94c3b45bdcac152e50f9474d10"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/LongScrapMace.png",
+          "sha256": "326f411a50af110e8ea2cf03c743c1d2a7084e7047ad43243ec6b648d066a707"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/LongSword.png",
+          "sha256": "a54e7b78969fc95af5045e0b1df0dc309f6cd925b6ddf4884e9a04058c8da06a"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/MetalSpear.png",
+          "sha256": "e8e2189537b221e8b3aace8e34b7617cd25a4bd6e38ab8c5743332ecdd08ac9f"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/SpearForgedCleaver.png",
+          "sha256": "0f2f30cb81f4f920209f915009e966899baf44bdc7439efaf51661eeb8a11f61"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/SpearSharpenedMetalSheet.png",
+          "sha256": "4c2a08a1dcc893a12c00ab1a13c6b68900af3f7b29335a16d7f6f06dfb089c51"
+        },
+        {
+          "path": "42/mod.info",
+          "sha256": "8381b8685e81e3c5d00d6a6138818152d18ed00e2fee4f1408b0530a97407222"
+        },
+        {
+          "path": "42/poster.png",
+          "sha256": "0fb8ff55b01bf377f94d46f7834ea765aa5d5d13458afaccafb91636bc913007"
+        },
+        {
+          "path": "icon.png",
+          "sha256": "309a0e67d21bac9d5ab20bffcbef865f3ae55d6ba09d6f04ce402c2b59675589"
+        },
+        {
+          "path": "mod.info",
+          "sha256": "8381b8685e81e3c5d00d6a6138818152d18ed00e2fee4f1408b0530a97407222"
+        },
+        {
+          "path": "poster.png",
+          "sha256": "0fb8ff55b01bf377f94d46f7834ea765aa5d5d13458afaccafb91636bc913007"
+        }
+      ]
+    },
+    {
+      "id": "ZombitaMeleeWeapons",
+      "folder": "ZombitaMeleeWeapons",
+      "workshop": "3811410515",
+      "source": "ZombitaMeleeWeapons",
+      "files": [
+        {
+          "path": "42/media/AnimSets/player/actions/ZMWScythe2Hand.xml",
+          "sha256": "afe868e2da7504937e1b0739df73c3f43298f78c6abc81e5010716f671e90b66"
+        },
+        {
+          "path": "42/media/AnimSets/player/emote/ZMWShowArdensSpear.xml",
+          "sha256": "76f61e43aefb2a6e6ff01e540f6a7d80e8741d031e5bf0a1c6aa9fe8f2697b29"
+        },
+        {
+          "path": "42/media/AnimSets/player/emote/ZMWShowDawniesKatana.xml",
+          "sha256": "7d45e9dc9ed0786b8c7f8ca6cc8d1840974b8e47f04c5cd03c88274ec9a29508"
+        },
+        {
+          "path": "42/media/AnimSets/player/emote/ZMWShowDawniesKatanaSaya.xml",
+          "sha256": "619c359a6987d7bab1414454835f9bb81cb5c090272fe0a5dd8bb58081b58f53"
+        },
+        {
+          "path": "42/media/AnimSets/player/emote/ZMWShowNikkisAxe.xml",
+          "sha256": "462fa60fd31ce0121e3f4dc7a1e9b5daf332b71d28a9ecd22fa533cc196a905d"
+        },
+        {
+          "path": "42/media/AnimSets/player/emote/ZMWShowNinsPickaxe.xml",
+          "sha256": "2420c6e11847bd2df2b70a2de9696731fc7b448cf4750b1da32b3c7eb7e5d252"
+        },
+        {
+          "path": "42/media/anims_X/Bob/Bob_ZMWShowArdensSpear.x",
+          "sha256": "0f3d6f2ef83e438f8943fd48e7de513e4dc467353f5dd018cb6dc045bc58217b"
+        },
+        {
+          "path": "42/media/anims_X/Bob/Bob_ZMWShowDawniesKatana.x",
+          "sha256": "4854dfdec7a95086862827c8bf00304e8edf7a015427e1cf7271ada5ca7fe85e"
+        },
+        {
+          "path": "42/media/anims_X/Bob/Bob_ZMWShowDawniesKatanaSaya.x",
+          "sha256": "99498fc82fd68276700d47009199ce52022970a08584bb7c9f2d54262a60d5bc"
+        },
+        {
+          "path": "42/media/anims_X/Bob/Bob_ZMWShowNikkisAxe.x",
+          "sha256": "d2da10e3d5ebb19f8c275519dd4a2c2fc397a2fae98e7ca8b7ec79245b01c540"
+        },
+        {
+          "path": "42/media/anims_X/Bob/Bob_ZMWShowNinsPickaxe.x",
+          "sha256": "9beb96b334c12b7655ce35adff42c4b832660d00616e1dad97e5e26a983b86d7"
+        },
+        {
+          "path": "42/media/clothing/clothingItems/ZMW_DawniesSaya.xml",
+          "sha256": "556ab83197ed319ac64832abf7a57166654a84f5560cca2e2b4d2aaca6477f2f"
+        },
+        {
+          "path": "42/media/fileGuidTable.xml",
+          "sha256": "6ffca896a22179354ce3b06d2ec6e1f9ca0ca3e462bc3f8baf199705635d7d13"
+        },
+        {
+          "path": "42/media/lua/client/ZMW_DawnSaya.lua",
+          "sha256": "c5c3ab32138e74e8fd89b5f4f88bf2f45d2849f47493868c5edde43aebd9bbe1"
+        },
+        {
+          "path": "42/media/lua/client/ZMW_LegendMoodle.lua",
+          "sha256": "c63fbc8026bf12aaab3a0801fb113c7e80296222c132c2395c1c48a885b3c915"
+        },
+        {
+          "path": "42/media/lua/client/ZMW_LegendShowOff.lua",
+          "sha256": "4aad14ac63c8de60e2ea8f4f9334681570a0f8abdb44d9d6b9719c54505a33df"
+        },
+        {
+          "path": "42/media/lua/server/Items/ZMW_Distributions.lua",
+          "sha256": "5adcef683e5da7a9ea38bbce410e3ccb634f86fd41032fb3629784a33b2fb3ec"
+        },
+        {
+          "path": "42/media/lua/server/ZMW_DawnSaya_Server.lua",
+          "sha256": "002d85239c8d7ffe4f35bf1a815b16d5162d73d3d41d1c6f5769c15c93bef9f4"
+        },
+        {
+          "path": "42/media/lua/shared/NPCs/ZMW_BodyLocations.lua",
+          "sha256": "1efb1b91d0f3e27c4a71ac5e8471fc0a2a0d85362377020d7bb7981677970f39"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/EN/ContextMenu.json",
+          "sha256": "ba87b3505b3f71c4828b827191fceaddcd446d4bbec3fa0735ed72efbfbb3200"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/EN/IG_UI.json",
+          "sha256": "24c94abcc3273319a802b9f4409e8724cd2185d8e6dbff63c352c9827caa0a36"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/EN/ItemName.json",
+          "sha256": "bf8f7ea62e415c88a57c1b1637f4647e6128922543fd8923de8bfab65309de8a"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/EN/Recipes.json",
+          "sha256": "09f6ce93e85634b3cab214e52147768381d11da5dddef4d4746fe2d2ce92641d"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/EN/Sandbox.json",
+          "sha256": "f18eee3ac9cf037a19bd977756c5b49c1a98cf5c36c1240426330013c5378776"
+        },
+        {
+          "path": "42/media/lua/shared/Translate/EN/Tooltip.json",
+          "sha256": "e084970aa42a5cb6c0610fcb5873935069da6da48f7c13a49f705ada35bb858a"
+        },
+        {
+          "path": "42/media/lua/shared/ZMW_OnBreak.lua",
+          "sha256": "b25b908cc837f9968e78a1479d0a3b2f3e49956c159553ccd825710da6d3f7dc"
+        },
+        {
+          "path": "42/media/lua/shared/ZMW_Weapons.lua",
+          "sha256": "918022c0fdf0d434f53de9fbcf6b91c628e373a134703d18e6cbd2c6ee5623f3"
+        },
+        {
+          "path": "42/media/models_X/Static/Clothes/ZMW_DawniesSaya_F.x",
+          "sha256": "57180a1bf9a0782a8eec2cdc0b9869dca8228ef57740ac736ace538cbe7729b0"
+        },
+        {
+          "path": "42/media/models_X/Static/Clothes/ZMW_DawniesSaya_M.x",
+          "sha256": "a188765b6be9dbc0b949e9814b381498a4268c27c50ef5de6b5689e975196125"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_Balisong.x",
+          "sha256": "24abab3c76175458a66b80a7b26bf8cb5f34264c7d4203e8e2c6c2983a51587d"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_BillhookMachete.x",
+          "sha256": "1abbde06dc50f78265963222e0c63963a8a1f9c4ab6e9b09ee029123d98a2b50"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_BillhookMacheteBlade.x",
+          "sha256": "8c162e4af13bef7d98343ecc0e9d89f8c214d8e9275a5457b1029090497b4141"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_CampingHatchet.x",
+          "sha256": "752297c2e3acae5c6181596c04c3d2358fc5b66c5f7714bb303abcb735a0c8ab"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_CampingHatchetHead.x",
+          "sha256": "fe369c881215c22b56540d21c8dce280707f225678bba4b64718e388fc2e7ba2"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_CampingKnife.x",
+          "sha256": "4b21113e7223f7127a3015eef0e8352be9d876db3e6e97bb1da324c2dcecf39a"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_CampingKnifeBlade.x",
+          "sha256": "a2cb19d298521e6e7f55afcf1eb0aefd18d0ef45a6968e26ef7d53afa90b73ab"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_CombatKnife.x",
+          "sha256": "04872a6c6ec57e9833e5de61405e920bfe816fe23895225934aa5aeecea7bfed"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_CombatKnifeBlade.x",
+          "sha256": "bdefda864e4769065efaaa353166bcfe2efb75e1a6e18229efcda1ded57fa61f"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_GardenShearBlade.x",
+          "sha256": "90395f7a7ac8b2fae69d34056f2f98f9242b5f71be0d40acb8b34c25e63ff0c6"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_GardenShears.x",
+          "sha256": "9f8da57104108fe4f91638bb0575017f68c9b59a0eddd2bfc72351c9b67ea342"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_HalfPlank.x",
+          "sha256": "45dddac482d78278ce00a272cbbbe26e04b88ef7b462f4fa62af7b936505f743"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_HalfPlankNails.x",
+          "sha256": "d799ad5f4b33be021b96398914a7460b89370ee5ab61a6df42cb6af0bf42b6bd"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_HearthPoker.x",
+          "sha256": "7af0ebdb08c20f5ede30d273b6f3682b1da01b4c1842304db375a689453be071"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_Kukri.x",
+          "sha256": "0800f037558b9e042fc9b35dd5f3bb8cae4ccf1d531d8226c6d74d0a0f9d9253"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_KukriBlade.x",
+          "sha256": "d9b9e7849f158b2c21f92f7e2b67d265fa3a8f8687fec85d5667188d7da00ce5"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_LShapedLugWrench.x",
+          "sha256": "70db3308e942cfded4b654ebe1f55f7c16cfd1b85bba6db4718ae585411be59f"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_MeatTenderizer.x",
+          "sha256": "44180dc5aeab1287d127fc25c0f9fc6b94d9078f3f5012e040d1e2dda5bd67da"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_MilitaryKnife.x",
+          "sha256": "bc7f6ae409cb30b7cd54e1780f697558f6299f6ecba8a39eb39b715b93de1633"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_MilitaryKnifeBlade.x",
+          "sha256": "a7049bbf6a62cb6c1d7e682ea7740238a1fd7e67ee84f2c04f159f01e898977b"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_MilitaryMachete.x",
+          "sha256": "72f89574945cb3b6955ecd1d6550a0c01cf59df21bc72dccdf0ac6f46ca7037e"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_MilitaryMacheteBlade.x",
+          "sha256": "9b93e104bf31251f1ec4a25d8300ec96a13810d8e5381729a7a8604966b4f359"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_MountaineeringAxe.x",
+          "sha256": "897d8ef3a0f0dc5bd8492f08d724509667dcbfcb48af808d55a128fd5048e736"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_RoofingAxe.x",
+          "sha256": "89cdd088af316341f2c4543d1849d65d4d5924b9b5a1b12e22cd473ccfb867ec"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_RoofingAxeHead.x",
+          "sha256": "8de9327fffb470690dc714d16154034e0403aef4e6aca3f59043b6baa598b6d7"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_SapperShovel.x",
+          "sha256": "06a8e1bcd937d29ed1be364224ba3d8fe750fe29d4507d284932a95812ea9082"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_SharpTrowel.x",
+          "sha256": "2c619b87f68a87f2c39fc28064e4b4e50e553cd36a61f4d7bd48dc58d1fb8e65"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_SharpenedFile.x",
+          "sha256": "efea9b27e5921e32aab20a595991a3e72d140e64b5ee3729938c419a5e6d73ba"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_ShortTreeBranch.x",
+          "sha256": "cd07b34319efb5062a62852e5934edb6d4ab3978ed5b37be4dc79ed9d8fb3c49"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_TantoKnife.x",
+          "sha256": "ba399f8a0f6f25a4b6951054bbfe9c6fc61f3bac1b0430f433ece9e5cff3060d"
+        },
+        {
+          "path": "42/media/models_X/weapons/1handed/ZMW_TantoKnifeBlade.x",
+          "sha256": "6e0ee389d4d47c2c426f6edbb75f554211312ba5e6de39da3ef8738586bc6e8d"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_AluminumSoftballBat.x",
+          "sha256": "2a64c8ff779ea14442cdb3b7d091c9204e1b95e4ddacf7d857a828d9c73168ca"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_BaseballBatBarbedWire.x",
+          "sha256": "2e515d6071d36712b60ea0008fbf005e754078a4c498904279f6a2fb02fabcb4"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_BaseballBatScrews.x",
+          "sha256": "ebe3193962e8080555ba4e9ce1899849fc1652d2a777d5a221e291402e86a3e1"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_BaseballBatWire.x",
+          "sha256": "15e513be9a1ead01793e1522d59491038ee2a8bc02485676e7df1f0d0bd3416c"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_CarpenterAxe.x",
+          "sha256": "1718c202733cbb7e80865a2003215b25d90cdb26b1fdda99d871d821df4a01b1"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_CarpenterAxeHead.x",
+          "sha256": "9ad7783ab6848b3177cd2585bc35b5e84498301e0a45e7c8ae21a7dc5ce9af70"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_CricketBat.x",
+          "sha256": "43156eb7df3f1a6300574aa124a46c9257faa2075aef7a58026ba3deaab04bce"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_CricketBatNails.x",
+          "sha256": "275403405585c49bd412881a98291475c57221219c1a28eb29432d6f73715913"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_DawniesSaya_Ground.x",
+          "sha256": "964002e13287212226c1855814cc39aa7740070d3a1869cf32e4ae004ce84f70"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_GardenBrushCutter.x",
+          "sha256": "7956d9db8c6a8b019377507de5b1ec56ab1fb342b97b193b7a68c6e3775ce215"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_GardenScythe.x",
+          "sha256": "874fef0ac0718a131d46d6426be1592a588c0780a242a75f5f392db8ff5be689"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_GardenScytheBlade.x",
+          "sha256": "ff9674b1fe7f272d9456ec6b472250435470eb9ede3122db310415ae8aff9b80"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_Legend_ArdensSpear.x",
+          "sha256": "8f41f6a217c9feb816e35dd8a929862baa06f5d016021df09ddcf91c18f22828"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_Legend_DawniesKatana.x",
+          "sha256": "ae7bd157ba4c367aeba35d678ff35607a4b78b4cdd6234666ea431c6e5a6e214"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_Legend_DawniesKatanaSheathed.x",
+          "sha256": "c44e1f231897ed5738937916373d0c995ba93c2ab335292a4a96f7e674921b36"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_Legend_NikkisAxe.x",
+          "sha256": "501546cfe27de0e53f3eacefd9683094bf206843961f113512c67a8afb3884f8"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_Legend_NinsPickaxe.x",
+          "sha256": "efc5bf331e57134ecb554058d6d8a84a7be11d728cfdb5c0ef164c41eaf7ead0"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_LongLeadPipe.x",
+          "sha256": "4207b459633b78cd037473a2b1224ffc4686ff366cde24f3bf8aed4980c630dd"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_LongMetalBar.x",
+          "sha256": "ae0d10773005970c05f70e6b171feebae515612164da27dc0c08ea95fff33876"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_LongMetalPipe.x",
+          "sha256": "788f2f84505f8947ef2b6c6ef26c537a3d34f7c0a15004f015bcee79d421ccbf"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpear.x",
+          "sha256": "d378228cd6906567a54e62b20cfdd500d16052c668ad93ef3d40158c5f381c1c"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearBreadKnife.x",
+          "sha256": "5c6af562f8f90fe05ce56e63979729af0dd181664351707cd3462e8cab641d80"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearCampingKnife.x",
+          "sha256": "5b3fccc211aad10d62210a05bec85e9dde03c5c6bc5a76099f5b4fa1305e930c"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearCombatKnife.x",
+          "sha256": "87856523762219fa791068b7ec384e5d59e3f0711dfd06b3a352a7daabd5c90e"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearGardenShearBlade.x",
+          "sha256": "984855a7a362d297e04e00776eda5fd650d6a89508ed2783d1a108b8eb0cfbe2"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearHandFork.x",
+          "sha256": "0b58376d8346f5d5e71c3bef9ebc506515a2142c39f197514d848339559af928"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearHuntingKnife.x",
+          "sha256": "670c858d19613aea0e66916b443fd68492d3f398b9537c2ca67f20b89929e27d"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearIcePick.x",
+          "sha256": "9763e124be12b145e43a52b4d1f3f37c39ae5cfa0d9aef05e17524358c52423e"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearKnife.x",
+          "sha256": "2f0ce16b04d892be440ac825bfcab33a2ec624004d0c692c29a4984692a138c0"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearKukri.x",
+          "sha256": "d67b935c54ff60b8183e4b9fe7c20889d21d272820b8f0f76e81f6c0432e4d84"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearMachete.x",
+          "sha256": "d6202fae28282acb1e806ccb4980e7e324d0fe0344b8cb50241921c10faa0354"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearMilitaryKnife.x",
+          "sha256": "4a9114f6430bb5e0f1ed3c043e3377f2027eb55430ea69ea9e020a43679c04be"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearMilitaryMachete.x",
+          "sha256": "2ca1c4e8a7d7576da2748d59210505e7ed03e8ba45811efc433029a197573fc2"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearScrewdriver.x",
+          "sha256": "4e7f52d3f209436ffb0cd140149f9f32d58c38d239cac9bc68f4ce9c71d5a6ec"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearSharpTrowel.x",
+          "sha256": "cafbe974dd2128e9fc5fb13324ae0e8ad8bc185c19fc6607f6060d3249e95429"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_PlankSpearTantoKnife.x",
+          "sha256": "d9f76580b5710478449c3fbdcd89d2c675727b499197eabac99ce04ce566ca57"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_ShortSledgehammer.x",
+          "sha256": "2833c1eef228e0e4ec17075cdc09dbc0a3f1f366a2c08c8d798fedabfa381ade"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_Shovel2Axe.x",
+          "sha256": "4cedc42d0e4f4305b87c06245a795b6cb66a115c49784971d7e2efdea7fb74cd"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_Shovel2Spear.x",
+          "sha256": "3fcfbd217d40fd23767d2bbad0e41daedbd39a7dcaff6c0e08cd001b0e9ebbdb"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_ShovelAxe.x",
+          "sha256": "5a53bf09e08b5ac8d293983b6ef3e1d7c728ac23a230e0b1a1a303462208dad9"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_ShovelSpear.x",
+          "sha256": "bedfbd6159e3eb8cb77f3c65e1e78c99458c494f6c6a66764ea4cc6b6302a0ae"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_SoupremeLadle01.x",
+          "sha256": "d165781735c3f780cee300e98e5d1d78036c745006b94b764fac22d86cd34e79"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_SpearCampingKnife.x",
+          "sha256": "ae5981673b2c7a9fe1dac6f1bbc5e6c630b2e3949e7cfef31359a4e525e56e5b"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_SpearCombatKnife.x",
+          "sha256": "0ba044c984f1c6d5ca88d489aa88a2b842d39c469748cb350a8b33c348c7a34d"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_SpearGardenShearBlade.x",
+          "sha256": "3bebf47bf92b32c2f9cf05b4d5f7ca459e04babb2cc6f311e7825ef3584e1164"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_SpearKukri.x",
+          "sha256": "a86d4af0c86c9fa6b0e3d8bfb942fbc65e19bff3aea3de8f2c68992625dffb9b"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_SpearMilitaryKnife.x",
+          "sha256": "f6352cbfb1e00a4ae3c021a3a7c97d07504304fa9e7acdb4bfa72ef81f0700dc"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_SpearMilitaryMachete.x",
+          "sha256": "b08490a7380647e3327771a27989248370b303cf505e0951435f11dead481085"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_SpearSharpTrowel.x",
+          "sha256": "0e2f05fadbc3120827550e8b85d47940dd1515a08d3fdc1ea6a7897a241869c5"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_SpearTantoKnife.x",
+          "sha256": "d278f5d124232b8a19ae026236155730efe0a64f3b5b8495ae1539bee0f4fc77"
+        },
+        {
+          "path": "42/media/models_X/weapons/2handed/ZMW_WalkingCane.x",
+          "sha256": "408b01c7c253fed533c9d70689f61a77f286b7394bec5481f81381494dea961a"
+        },
+        {
+          "path": "42/media/registries.lua",
+          "sha256": "86421be8829cf54ffe6103bb91f337381f099b86ccf018a58cd5631782189b12"
+        },
+        {
+          "path": "42/media/sandbox-options.txt",
+          "sha256": "33ca6f0a8dfef5ee12b4358e6a4a19c8274f1e9a32323ea007d742a3e6b7e135"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_additions.txt",
+          "sha256": "921c8ce060aede1393d05340893082ff9d2a1a3c44162cf05db3cff8f4e0c003"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_axes.txt",
+          "sha256": "32b6117d38f83c11f24d33aaaa532b7c903b5c3f33c2a8f7db1f9cfdb6179fdd"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_blades.txt",
+          "sha256": "70d22e265e93bbb8735ac4b149c99c4baf81ecb32eb9f8a5a3db26571f7acee3"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_exclusives.txt",
+          "sha256": "3179fa4b8b2568772a27f7df275a64d89e8c4dcae6ae79e0d451ccc5e1467d76"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_legends.txt",
+          "sha256": "d17c9a067db08488231057c62d35a2ff65728cb1c0b309f6c7c280fb8f7b0ed9"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_longblades.txt",
+          "sha256": "84f9a3e0fdadfd8713f3a7863b3bc5c5a8138a66ca24829c90922d74619ff424"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_longblunts.txt",
+          "sha256": "7c9d6fc536f52470abf8f2ae93c93cdf8985022cbb4eb209798b4f60d5ec7092"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_parts.txt",
+          "sha256": "14f5e94d9d78a82a9c3da0e4322ec7e6287c7f807345d82ad5faf0a8b2e6ce18"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_shortblunts.txt",
+          "sha256": "dc3d6880282f8aad55c7d9b5f05901a146ab6f0b74bc2a8933faeaa95012ea41"
+        },
+        {
+          "path": "42/media/scripts/ZMW_items_spears.txt",
+          "sha256": "2716bca46dbce3df0879e5151a17637f341f6ecd837549db2d9f69889e53be24"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_additions.txt",
+          "sha256": "389d71f5f32e0ad0db88e98fb00d24f5361b45817bde19983a68fa93e64be738"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_axes.txt",
+          "sha256": "4a117b7e2f5d403997acaad577c412bb02484952bb89e462e239467fb735a10d"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_blades.txt",
+          "sha256": "5add8c4427bfd75e2cad8e9f61900131d849a0bbd9baa8878286fd475f54230c"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_exclusives.txt",
+          "sha256": "029aba09cb2ec3eca3df60f5a8427391f649211d9be60c53fddfbb80511f59cf"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_legends.txt",
+          "sha256": "a96abdad1836c7f2d44af4db33c48b0bcb815199d3647c1447997e5839e1cfa1"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_longblades.txt",
+          "sha256": "baec6f5a8dd0213ec866d83ca05876abbdfba4fa445eb6fad9d98a5138452902"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_longblunts.txt",
+          "sha256": "5de8b3239dd02dab55c811c62fd2f726e22f37f2775d521e0afd1b68174fc9da"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_parts.txt",
+          "sha256": "2373b81ef8140bef188a174670cbe2a39dc6399aa23b1eab9d046710f93882d4"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_shortblunts.txt",
+          "sha256": "a019e05f8d21665c1cbf2d4297e3e29e7a31dd877703d348f568a3186cb67278"
+        },
+        {
+          "path": "42/media/scripts/ZMW_models_spears.txt",
+          "sha256": "fd37169f366fea6a9dba2907e43b6afebfb68def6c3fa51192dcd716338d5cba"
+        },
+        {
+          "path": "42/media/scripts/ZMW_recipes.txt",
+          "sha256": "f117c65f3c05c6b902047392ba3c0d6d8458731846b3a9603526f91e1d8ad3a0"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_AluminumSoftballBat.png",
+          "sha256": "c3677e68803c362ee21c7fbf8695c02de37fef3a52cf24c8daed94901a6722b3"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_ArdensSpear.png",
+          "sha256": "8ceb816d204eff953c176c3601a2d3735047be1a55b2cf5e7ed8d47a4f8e4cf9"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_Balisong.png",
+          "sha256": "a4f7119fb69a85783de9016241516c64f92e1be3a116667202c3c090692d89b0"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_BaseballBatBarbedWire.png",
+          "sha256": "430ecf35162f60dce805b1adbccf9593dacecc060e486d3c3105c7cec13f9847"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_BaseballBatScrews.png",
+          "sha256": "362a6c84b44350d48616671fbb5987d1d438d52bb26c60cbf89e1cf43b3edfc3"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_BaseballBatWire.png",
+          "sha256": "154f68deefe9ff514036366165c2f5dfaafcdba37220765f287366b52d6708d6"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_BillhookMachete.png",
+          "sha256": "b0f34100a7d77f320cb180749fbf38a1d01292e9de227b49c9961354ee6e7db1"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_BillhookMacheteBlade.png",
+          "sha256": "2701bdb2288a3b254b25e1cb33d014819a1ad5c6c8af0655c4443cabec06b113"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CampingHatchet.png",
+          "sha256": "f96e2109495065d02f9f9b27837248ebe0940b31e8741bcaae348a4d4a6f7425"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CampingHatchetHead.png",
+          "sha256": "63417efbdf1ec5ff238820bcde7d150fd495dd5a9b5f0a0f5efffea962c7aaba"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CampingKnife.png",
+          "sha256": "74638a16fec9e54d416312890d8cf855d6c6e83a04be66800e5637f0f23eecc3"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CampingKnifeBlade.png",
+          "sha256": "a00b0d4ad8deeeeb400f6ad9ce4d83e369ff52ab2643a2dd2b491e4a69cb742c"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CarpenterAxe.png",
+          "sha256": "038eb563f747e7b8900af8fc59850accd1033f54261c54ac67d8f1d3e74c666a"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CarpenterAxeHead.png",
+          "sha256": "0030750233612aa07ff0c038828b194904b6e09f50d25638c42312a1efbf459e"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CombatKnife.png",
+          "sha256": "c8d6ef9a7e63a65b975a5617ae0a017f07c84656982f708ea9226b1106779183"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CombatKnifeBlade.png",
+          "sha256": "e484ec65fd7561de2c52d19aa61ec97d96c014ef02b90552077b43443f27a38d"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CricketBat.png",
+          "sha256": "2ac6af8a328d04473eaee0c40504528ff8924132014fc6847421e86b1204d13d"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_CricketBatNails.png",
+          "sha256": "08892af08333addc4601781bf83b6501a875f2c87d5f3e75bc2ac51cdf811f67"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_DawniesKatana.png",
+          "sha256": "eb5d1273b1ab0dfb30811c079f5a8a615ac1fb8d13add5c9258410dccc71fc52"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_DawniesSaya.png",
+          "sha256": "c61a98657a76b60fe3d0ec7f0ec53545408602d881fccb62ff5a22b9e7295a9a"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_GardenBrushCutter.png",
+          "sha256": "dc257f797e41ccbf3c8c81a9f11ae0db102ab2a7b690664c0357f7a65bcacd36"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_GardenScythe.png",
+          "sha256": "2baa15878c3a45349d41773901f386d23869ebda92aa7e5f76b496ad92ddc62f"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_GardenScytheBlade.png",
+          "sha256": "eea52c360798f05839c3fe9bc9185ff89a47cf4b8240a4836cbf3abccb2ae6f2"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_GardenShearBlade.png",
+          "sha256": "2eda84d877180b83524571733335db1fe6a5013cd1741f2a4f0d1fbd7efe8bc0"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_GardenShears.png",
+          "sha256": "22e0e158866d871cb5586880713e09635ebb45c394ffb84785ca62e73cc8b5b6"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_HalfPlank.png",
+          "sha256": "4781b3adb6ddc9c87bfa6c14b5f6bbf23316e44157ab2f3fa2c54e2d46a57422"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_HalfPlankNails.png",
+          "sha256": "3ca1bca1ee3e5799cf5d43f5afe7c403d597f7572d0493e5fed8d562eba2f66f"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_HearthPoker.png",
+          "sha256": "093bc9b44c40a48d54426d51861ade893d8143dbfda94c903a4a45d5d2a41224"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_Kukri.png",
+          "sha256": "e6f98fb8d2a382624229e1661058e9f717005a723285792c06c3d441990e203f"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_KukriBlade.png",
+          "sha256": "c57d63f75beeb3e6cbc419f12cd2c732c1feef05705445c4ea5a32fa66bd4baa"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_LShapedLugWrench.png",
+          "sha256": "efdd29673794d077c418aa4c627c2474bdda31fa3756a1ca022752e4f1e09ba1"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_LongLeadPipe.png",
+          "sha256": "2722dd023e29ebf99bd14d27a74de9a14b4c25c69422626af1b10a19afecadfc"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_LongMetalBar.png",
+          "sha256": "5f6def45e3dbeb276acc6e4516c474c6a8e5392b50b456704909c6f775dee048"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_LongMetalPipe.png",
+          "sha256": "3c484975a75290dd132fa244227398be441536ae3ca07da889148b27b0db60b1"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_MeatTenderizer.png",
+          "sha256": "f2cbb2a2edc3067330c283057247e1394206f38aa9c9c635c3aa232cbbbcc4a5"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_MilitaryKnife.png",
+          "sha256": "d09317ad97e739d699a95ce4e8add16df6483ad89e1c79754ee236d0f41b3a64"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_MilitaryKnifeBlade.png",
+          "sha256": "67407b45f3bda51b56d4b08478187395f754df328f34388e5c6c0f3293e1c4ae"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_MilitaryMachete.png",
+          "sha256": "a0596f3d440d1cca6acc6822d3be47ed4730f0a59429df382f45d5709f26b126"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_MilitaryMacheteBlade.png",
+          "sha256": "845dbbd7387a484a2b080db2570ff5c571393915eec6160d745e93aafa9fe26b"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_MountaineeringAxe.png",
+          "sha256": "fe86f7b89976c66b73308398b906a00902afe8079edf01125a938494af3d9bdb"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_NikkisAxe.png",
+          "sha256": "8b77836683bb116b65fbc8e293a6ddf6fd5dbcdf64372b4eb2d3ccc2fc2d98fc"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_NinsPickaxe.png",
+          "sha256": "2539c0c824fddc3d2ecde84c981a2afc71937e84794dfef5757cd5ce18a48c15"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpear.png",
+          "sha256": "7e3d1cd5fc6584cf04c6b75c738fb9b7e2164393ad47006173737add8b1f9916"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearBreadKnife.png",
+          "sha256": "9825584a28cb07f4ba65e1f4b0c8577ed02c2095531fc29fee1a3fd3289a004c"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearCampingKnife.png",
+          "sha256": "b381985b27b11b2cf8901816533477f2db7afe997241ead5c4a2107702b939ed"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearCombatKnife.png",
+          "sha256": "0b2573852c72782264e213d094e6637b1c13a7ddd4dd74f4c7fa6c4d3d7d9f00"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearGardenShearBlade.png",
+          "sha256": "424f274ff648441fe15876bcd81ff8c3d76a6baba9e2ef86966fe19b23658d12"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearHandFork.png",
+          "sha256": "aea231d323bf60b44a2fbea411194cffbe021932822480cd76ebbefe177c3ab4"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearHuntingKnife.png",
+          "sha256": "9715a5d5e6628e5e5521940c23b748f77143e003cec00425c8f4b0c7877fb64e"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearIcePick.png",
+          "sha256": "b0631d5ddbf5236445bf14844cdd258e3128068f64f6c98f06bd671e247681d0"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearKnife.png",
+          "sha256": "7553a9b8559f91e228808487f67e01cbe161055b4963735d433c40515ebf1d36"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearKukri.png",
+          "sha256": "1550497187fc4da94256e29725d8f699bcf4858ed09fa6420a72993d2f582b06"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearMachete.png",
+          "sha256": "16f23647a3462991cde27302668fd2e939ffc134ea570012b9530060a3296ad0"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearMilitaryKnife.png",
+          "sha256": "02bd3623fc5416b98a457977435a8508efa3bd614dd59b6eaeaa3a8fcfd498fc"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearMilitaryMachete.png",
+          "sha256": "5b4602a6578cb1ff7a3c4691883713290aee710402ff995aa1b0fd397259c1dd"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearScrewdriver.png",
+          "sha256": "23580c2e886a0508e189cc444b3c67ba900270c456937ba2260b62ed2de3db66"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearSharpTrowel.png",
+          "sha256": "da7962c06a9afc030534c358df8a272fbb0c5cf4e634a43f815c65aea6211d85"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_PlankSpearTantoKnife.png",
+          "sha256": "83fcb02609ed7daa2a7d4c8fd5ae44bccbfb830d71bb89cd30c539f55463e4ad"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_RoofingAxe.png",
+          "sha256": "ba01ef618731cd43ec24e8bdc5685297d0050669c0e9613bfd52610a1b6c6299"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_RoofingAxeHead.png",
+          "sha256": "7554827b2c84ce351cb3393b885ec938580e752264dcfce5f3a0d4f12f780e5b"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SapperShovel.png",
+          "sha256": "0a37a6a53dc170d086bbc1e22ff912a8ea49abb958de2a8b2b2edce5355a141a"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SharpTrowel.png",
+          "sha256": "895869bd3d44799043b816e2e2d336eeb2af43ce12050c25e5c3be0e7020ff6d"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SharpenedFile.png",
+          "sha256": "f45c1c209bd442a92a3854f7efe2c5650a4223b394588c9df032452b832f8554"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_ShortSledgehammer.png",
+          "sha256": "84cf883e95f690ca2b460ce53f423839033145f5c31fdd966c06ce158bd2f9be"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_ShortTreeBranch.png",
+          "sha256": "d04d1a4cc35d2526745b26a6d660fe0eea81825dd463cfae89787619e37bf556"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_Shovel2Axe.png",
+          "sha256": "f9191d17793a05f93011674cf5d87764a2b3eff2818dfae376bfa50757fcc3e4"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_Shovel2Spear.png",
+          "sha256": "23cdef44703048ffebc7b5442876144a5e18e38714c749bc0cb156d4228db8e3"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_ShovelAxe.png",
+          "sha256": "612d12a9187555edb3a6f7a603f9aaed86d8238d498aeae7b970e4003338b5bf"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_ShovelSpear.png",
+          "sha256": "e514097e7fddeaef2aa2025e13e3a23ea4522840d20addfa8bc2f7ba9f9ca135"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SoupremeLadle01.png",
+          "sha256": "16973dfdd2861d26f5d28de44ccfbcd1d3c9b993235a7bd4f92a336d06815c7b"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SpearCampingKnife.png",
+          "sha256": "d41a3777c15e1b593452e9d9d0a085cb1469172a97808db882c3815e994c20fc"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SpearCombatKnife.png",
+          "sha256": "b83087b68b71f314fa08f8b31ed4b95768fc08322fb9cf3a9e1225f31e59eda8"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SpearGardenShearBlade.png",
+          "sha256": "b6f8f253963d20ab1a64c621169e65365bc9c02728e9d376bbcc1cd86e458008"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SpearKukri.png",
+          "sha256": "44809651b6365b9b5d39c18f974a29f1404c3860e62b88c8157ff13cd255279a"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SpearMilitaryKnife.png",
+          "sha256": "019d0172116b1ec2b16cd0540c0bb9ca4d073a18123793f5a99622762a7aaa43"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SpearMilitaryMachete.png",
+          "sha256": "732a74224326d4e6a245c4146b558dd548b0e8254ee7480f0aded954ec6cbd5f"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SpearSharpTrowel.png",
+          "sha256": "fcb5274075d4719ff6e9072a1c63ce980ece80cbb1e907cea28e5151ec54dd28"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_SpearTantoKnife.png",
+          "sha256": "8b1a7aa83027d4ed6b8cd478bfb7e70efccf9ddd6888c4018b2896d98a089784"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_TantoKnife.png",
+          "sha256": "7544f3408c9813bc6b31cccfd3cb56fbe5d59704b72276b18d61b4859c096dd9"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_TantoKnifeBlade.png",
+          "sha256": "1aba482162fe13243c52c89bd6da9e568af3470b2d2d177d243a548331647c35"
+        },
+        {
+          "path": "42/media/textures/Item_ZMW_WalkingCane.png",
+          "sha256": "74725e458d4f7e71515cbf21951ed792e0cd3f93f0d89e993f67c1bee4c49188"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_Balisong.png",
+          "sha256": "54e927b1ced67096e325fab6d765d538491a80d3bffbebab96af6507d95a5504"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_BillhookMachete.png",
+          "sha256": "f97c8a2cb8cf01b3f90b3b52f855d238cc5b568019357e4115108f4a3720802d"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_CampingHatchet.png",
+          "sha256": "790ecf12574ccdf4db3a588427feb5e7b1a33beb70e179a521aca36b1be960b1"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_CampingKnife.png",
+          "sha256": "d8023f671a1dcfe7cffea17cd26e6f4bb152549d35f2d3fc6f796a8b90197662"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_CombatKnife.png",
+          "sha256": "8f45602f8ab20a3ff3238c47b1ad51af27f119eee603b54609278db56ba2bac4"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_GardenShearBlade.png",
+          "sha256": "6068038c0d107fb5966277c6fe08672afecdaebe6f563af30cb94e565b6deec0"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_GardenShears.png",
+          "sha256": "41577c841e00da417a0253d2c8cee708d332b9457fe5467e3a0f0d80ebc9a99b"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_HalfPlank.png",
+          "sha256": "e8a25f0ca1972884996e1c07759b6d44310e22b502eb79b7ee9f1c45bfe0a47b"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_HalfPlankNails.png",
+          "sha256": "e75fd17a150bcb1b0920cf4135831527596d28901dd06c4156c686aecc6ea675"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_HearthPoker.png",
+          "sha256": "45fb37c674321e1dba141773907c3bae6192c68792ed27d467058df354b8e55d"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_Kukri.png",
+          "sha256": "64fc8aeeba8bce76dfac57158a7ce1645d5bb679a6e6e197dfdba52a6af7ff36"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_LShapedLugWrench.png",
+          "sha256": "eb5020349f9647a98e693be7d35ec6df031bfb70b34b70c287b09784fdd83c56"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_MeatTenderizer.png",
+          "sha256": "df1d9ca9ff5f6af096514c84244430942717db846c7e5d17b81a6e8e9750f9f6"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_MilitaryKnife.png",
+          "sha256": "876fbbe5c676bab19e649500ba50f53a078d8e37229d27dee23cf41fd12d9188"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_MilitaryMachete.png",
+          "sha256": "07b75491bd42f3ff1edd3c84b6ba4b387d70a0b20e3aecf4431d94404e2f20e6"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_MountaineeringAxe.png",
+          "sha256": "b587a2cb7f6645b62c6cd34c11606362b3e7e965578f65543c9a69e23fccf56c"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_RoofingAxe.png",
+          "sha256": "3e262a0573d7ae36fa33d6ef32f3b77fc147efe708cb14e2aff02ea670a24069"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_SapperShovel.png",
+          "sha256": "6993567632f3ef568249ff6d5ded8232d0b3aa013c297947057aabe31033552a"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_SharpTrowel.png",
+          "sha256": "a7229e3729ae0886fba40ff61595dbfb00a572ca5d03be008f31ae3561edacc9"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_SharpenedFile.png",
+          "sha256": "32f7159523f65fc520aec9fc489f859bf8119dc9f61bd505b5d45426c18b8d8f"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_ShortTreeBranch.png",
+          "sha256": "8794de71d03b35c2619a566e2eba2a2faab9bae189d6db4384832e1cfeef3d67"
+        },
+        {
+          "path": "42/media/textures/weapons/1handed/ZMW_TantoKnife.png",
+          "sha256": "73eff114aff81e9c443a52d8028445c0507776d3065b131e6ac2efd4d2e533e6"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_AluminumSoftballBat.png",
+          "sha256": "4d947310673135dc36668df095d3dd15b3f36521f0640a379b0161e959cbacd2"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_BaseballBatBarbedWire.png",
+          "sha256": "78762fef4060b25e005daf38f2adf07c9f69df21e29132ea088ed885e9d6e8e2"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_BaseballBatScrews.png",
+          "sha256": "356c26b5d7ddadf55c7e13daaa809ab16f5913a252ccde530a41a07598355ea2"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_BaseballBatWire.png",
+          "sha256": "a5b15e98e4955c4349c8fbbf70c3ab81754158b4a614657b59031f7904c8f075"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_CarpenterAxe.png",
+          "sha256": "3608366a25a98c40be4ff6de9529d5969361c2db5030d5f5e733c263d4dcc9e9"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_CricketBat.png",
+          "sha256": "af0b006ea687ba5d6d634b406cd6d7fbc4de14c070d32ee3ce3be989e9f0aff0"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_CricketBatNails.png",
+          "sha256": "ea685f11292d9df8fe3563b13acf1b1a1c3a1d077a6b85a2a18c79f30c5a770d"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_DawniesSaya.png",
+          "sha256": "99fa0668a3ff93fe949e940b87bb93fc6a89f58e3059a510911e248e35ba5dd1"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_GardenBrushCutter.png",
+          "sha256": "8206fe0ee2f28df392c3b3fa066f380a17fc51bf666cda952e7ade9b9783fd24"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_GardenScythe.png",
+          "sha256": "8eaabf83c71a92e68fc2afc8d5e8f2c67c3c4f541458f3a5a05e09c1f4dd9446"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Legend_ArdensSpear.png",
+          "sha256": "3a4f1caa07a672688f76e560e2a47a472d2dff2c3fc78035308be07679317c46"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Legend_DawniesKatana.png",
+          "sha256": "71bbe2502fceadba94d9f698d11f86cfad5833239ba6f88f63f117b985108aee"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Legend_DawniesKatanaSheathed.png",
+          "sha256": "6cd9decc8b3d161671feb2535295962740a8189d2619731e103cc916cf47aa0d"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Legend_NikkisAxe.png",
+          "sha256": "d56722a140f96f692e96cfc28d38fa7608d46106dde94fa315f931ba0047f424"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Legend_NinsPickaxe.png",
+          "sha256": "ee73e525b0497c03c098533a3709ab721c9aa3b1d877963d7faad5be17309c0d"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_LongLeadPipe.png",
+          "sha256": "be5137d1d2d1609fb45aaa1b7e89a3fbbc9765d52d659a1233c6e3057d2462dd"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_LongMetalBar.png",
+          "sha256": "b4075de350879aa98edbb299edacaa4f495573879e3e3d1daece89073dc988bc"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_LongMetalPipe.png",
+          "sha256": "d9c7fde6548c22b8c0131d61bd04e40e73b0cd357287bcaebb26e5d5c47b1e16"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpear.png",
+          "sha256": "bf120162c1470acc771f15480d9e0c0e6e97c6d5ce5943c42870e00d05c19287"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearBreadKnife.png",
+          "sha256": "368de74d2f180f287cb2bc8b57330dbc83f68bccab74225f814202ab840eaed6"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearCampingKnife.png",
+          "sha256": "f814413becdfe839c8d8ddf3eff0b39663d4f3822d278892372ee2adc03160cd"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearCombatKnife.png",
+          "sha256": "eeab73d5f29c1eff676b2d79ba9228964fd341fa43f62054847de460c34cb715"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearGardenShearBlade.png",
+          "sha256": "8553ee1482da6cbc25edcfac69f1fa41230747c5532176aa5a2d2b59127d51a1"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearHandFork.png",
+          "sha256": "a374e8b4cc38cb1c2e5ffce2c5b2fdebf27eaeca8a90e6290cc1ebd4ee7bd72d"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearHuntingKnife.png",
+          "sha256": "63e0ed722151f86e51a28ce5a1d206e7922075c708a4320c67436963a0e12094"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearIcePick.png",
+          "sha256": "281d1cde686cf235c3a0a078ff9fcc48952aa5dcdb1c692430c532b98b4d0575"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearKnife.png",
+          "sha256": "877a3a43c9b2b544d7856b0cada71d740862e6b1def4032b8f81be3e786d5699"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearKukri.png",
+          "sha256": "9b3141d7c619065928fad7a750a3d13df4b819f11f29f91a09bc029661ab2d7a"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearMachete.png",
+          "sha256": "2ab7f2376af327c25528abb2fe638c79404f068ef20eecf6118a6a59620303dc"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearMilitaryKnife.png",
+          "sha256": "0f4f424add06efa6a1dba9679eb9ec89dab18b98d2c2d20a38a90f08a44a6b79"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearMilitaryMachete.png",
+          "sha256": "14e354093795e797eff5758290410aed04f04510fb6b7d67aaee6154a78f1fa1"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearScrewdriver.png",
+          "sha256": "6f97803d5a17ac1d0347afcd5d729cc429c01d2c29ab3f32252bbc952363e653"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearSharpTrowel.png",
+          "sha256": "89c71a046b439175b71d602d88a5ef5adc710dffa36f4721d9ae412fc679656f"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_PlankSpearTantoKnife.png",
+          "sha256": "10e3d42733fa8ba24330a2aaab351de13f666e443be57fc045d00ce8ed2cf4b0"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_ShortSledgehammer.png",
+          "sha256": "232858dc8d9b26235b3a910ee0c7f5067ee70862b98de6dc58effd84e5fa9990"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Shovel2Axe.png",
+          "sha256": "d6ff5c0ee075f45ae1f1c0ff9bce2e975986e3f338c4da281ce77dcea9c10020"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Shovel2Spear.png",
+          "sha256": "dad48104bd8817fe7ecb132e6c79e41564ba6553218e00649a7dec3c422fd927"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_ShovelAxe.png",
+          "sha256": "59253c6376009dae7ac84f9ecca492d738c2c4986fffd88ec816b0aef4af1327"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_ShovelSpear.png",
+          "sha256": "86924e7fd45b8cb46fc5c3aef45fe40ba170c6bec19c8187822f8d1d46613750"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Skin_ArdensSpear.png",
+          "sha256": "b6228d677eaddbc60e0fcfdc5e407cf1d776f2bf3793c3321aaaac4e8aed9ae9"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Skin_DawniesKatana.png",
+          "sha256": "0f83c055f6be6f0775c44320b981c323f797d37d4332171ca6d89e1a2d2d7180"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Skin_NikkisAxe.png",
+          "sha256": "7bd33e33670e597d84abafbbc7d2ac7a3cdc6ce9ee74d3ccbbcd8d645d638519"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_Skin_NinsPickaxe.png",
+          "sha256": "ffa2327bf876e161ec2a9e1a17f4412204c5f369e90c9642fdb4e7ea5b3188b1"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_SoupremeLadle01.png",
+          "sha256": "02fa86cddba9fc1530f82b560745800744fb4b1eddc7241072795b5f14b7b4d6"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_SpearCampingKnife.png",
+          "sha256": "dfd8db307d89b5c59ff30db40b0d2c2ac1acfddc8b8b63fab8a891078e5eb82d"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_SpearCombatKnife.png",
+          "sha256": "6b65e22d1a3ec7e9ad703c74e7ae0245b6b082e9d20c5ec08c94936c17f8a9fb"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_SpearGardenShearBlade.png",
+          "sha256": "9e44d0ba39c78455b4c60f53339dc17ff1c110dc6bc923d0f9902d79f0e5c5fe"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_SpearKukri.png",
+          "sha256": "8ee8766cb8bd44cf2bc1f831d5f442dc80ed5283bd40df5a35638f22851608e4"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_SpearMilitaryKnife.png",
+          "sha256": "1195b03955da10f2a863d336a268ffa6e087c742ea8ce03c440aa8f8792ba752"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_SpearMilitaryMachete.png",
+          "sha256": "9ba5626321b369d272a62c96cb1d3ec19b6dded9a62b4284ed83c7ba3988229c"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_SpearSharpTrowel.png",
+          "sha256": "734d500bbdd158a46fd6df6d39a5ea635a8aed3bafe9af3feaf72d3f21080aa0"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_SpearTantoKnife.png",
+          "sha256": "cc0d04fa987b48a3bcb83bc5817c3c4aa7c78242785780a859723a2c86082f4d"
+        },
+        {
+          "path": "42/media/textures/weapons/2handed/ZMW_WalkingCane.png",
+          "sha256": "11962f86f079a15bf3bc66b2bb0c13aee4a9f862282176583988094a3227d840"
+        },
+        {
+          "path": "42/media/ui/ZMW_Moodle_ArdensSpear.png",
+          "sha256": "e2b5dd4ca8f7346373b22c40767ce5487d0d749ef2fd809b9dbd21c78f2bbf96"
+        },
+        {
+          "path": "42/media/ui/ZMW_Moodle_DawniesKatana.png",
+          "sha256": "981f908830246156dfb1e39b89f9f3b34855cb8563bbb7e6c279fcf8ad77fc6e"
+        },
+        {
+          "path": "42/media/ui/ZMW_Moodle_NikkisAxe.png",
+          "sha256": "0c911f6ed5d479b4826776c98df81741bd3709b5d4402e998071311deca63ffe"
+        },
+        {
+          "path": "42/media/ui/ZMW_Moodle_NinsPickaxe.png",
+          "sha256": "b8bb21ce115c60347af986537ae6ce210dfa93005bdbb76f40d1848f34113cdb"
+        },
+        {
+          "path": "42/mod.info",
+          "sha256": "6d807347edc602c9d71c020121f079beaa84b4db11c1e7cbe1f48bf71b38784a"
+        },
+        {
+          "path": "42/poster.png",
+          "sha256": "399be6ddaebffcad4380cf746e80c5c2f48a5594948f4e830c5bdb3cc162a238"
+        },
+        {
+          "path": "mod.info",
+          "sha256": "6d807347edc602c9d71c020121f079beaa84b4db11c1e7cbe1f48bf71b38784a"
+        },
+        {
+          "path": "poster.png",
+          "sha256": "399be6ddaebffcad4380cf746e80c5c2f48a5594948f4e830c5bdb3cc162a238"
+        }
+      ]
+    },
+    {
+      "id": "MedievalZ",
+      "folder": "MedievalZ",
+      "workshop": "3661164291",
+      "source": "MedievalZ",
+      "files": [
+        {
+          "path": "42.13/icon.png",
+          "sha256": "0a88b1b39f902af0f7b3ab83d0871f42ec9012e4706bc42cb9db33aa85856676"
+        },
+        {
+          "path": "42.13/media/lua/client/MZHotbarAttachDefinition.lua",
+          "sha256": "7f84416b585e0159e3dbee02c94ae963d9872487dfb9615f1ea6d5f343a7f8d3"
+        },
+        {
+          "path": "42.13/media/lua/client/NikClient.lua",
+          "sha256": "cd4a40cd03635ad75ffddc39b0083186b5fd0617fc579f04db05a3eb619b0f73"
+        },
+        {
+          "path": "42.13/media/lua/server/NikServer.lua",
+          "sha256": "deb63b623dc68ccbdc4558251b1cedcb8df9f0d534c7b6d451c60c78aa24c504"
+        },
+        {
+          "path": "42.13/media/lua/server/items/MedievalZ_Items_Distributions.lua",
+          "sha256": "38e1d9ba75aa53177803e1a4a64bc4bf8c17c161bc5a13178c18ecd0c067ee80"
+        },
+        {
+          "path": "42.13/media/lua/shared/Items/MedievalZOnBreak.lua",
+          "sha256": "ce1648beca7d1e67f44a903d7a437e842839efd28748901f94b7fd78a5a8cc1c"
+        },
+        {
+          "path": "42.13/media/lua/shared/NPCs/CustomBodyLocationsMedievalZ.lua",
+          "sha256": "251f48046ba3f287185cf0ea98b590edcf254c5f629aa5e0877b44873286e08a"
+        },
+        {
+          "path": "42.13/media/lua/shared/NPCs/MZCustomLocations.lua",
+          "sha256": "669a37bee69b90ecc286f3981192933183a33913107af427e066435dfee17e85"
+        },
+        {
+          "path": "42.13/media/lua/shared/Translate/EN/ContextMenu.json",
+          "sha256": "2684808a95b7744274a4030305636d2ab801a461e863b3d4575bd4a920065c05"
+        },
+        {
+          "path": "42.13/media/lua/shared/Translate/EN/ContextMenu_EN.txt",
+          "sha256": "6e490551f68f62927d7163ac67cd1b02778e1da1d5112f1f62b7a55360fdf66e"
+        },
+        {
+          "path": "42.13/media/lua/shared/Translate/EN/IG_UI.json",
+          "sha256": "c33764e7bedfc414b8c08d15a76f145cd00079f20b81279e8412a498ddfeb241"
+        },
+        {
+          "path": "42.13/media/lua/shared/Translate/EN/ItemName.json",
+          "sha256": "246e513967477a7b1b3b72ebe60a882391de92dd6ad5b4078a105c950ffa5869"
+        },
+        {
+          "path": "42.13/media/lua/shared/Translate/EN/ItemName_EN.txt",
+          "sha256": "0d587037d5e4b27125d7b8f0dbb40ed92903c4966b887ad4da1ecb45a66d0751"
+        },
+        {
+          "path": "42.13/media/lua/shared/Translate/EN/Recipes.json",
+          "sha256": "23c7c49d909ddb7d981cad3b1ac53a8ddb6fca6589d340dd63b37f35793a9e5c"
+        },
+        {
+          "path": "42.13/media/lua/shared/Translate/EN/Recipes_EN.txt",
+          "sha256": "8ed010bd4033186c4b23e55f7f1e0096527272dd4db6a8d514dd68f692c8268c"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZRecipeBooks.txt",
+          "sha256": "6d28d6b72600b2214addf01599cf42f3a4c48235bc6751dd33d8d7e3e8c3a8ef"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Armor.txt",
+          "sha256": "330fdc4f710ca8cb26c9274f1ecf7d82d202597a81acf3e1a18e970e1519271b"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Models.txt",
+          "sha256": "51d528042d5ec09541d7d0593be3ce79f15ab9e34c02cedff0bf8876a73c29ff"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon Arming Sword.txt",
+          "sha256": "23c87dbcb5e6913955ba1b45a0dd3b9e521dbca1ec7da1c66f30464e447028bf"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon Bastard Sword.txt",
+          "sha256": "bf5ba508e85a3edbae2a2be3a687f0c5710c512aa2bcae857b76f1d19cba339a"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon Battle Axe.txt",
+          "sha256": "83ab763906a96800eac138a745474b77ae8a5cd608fcb4bb1f62472f14040387"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon Dagger.txt",
+          "sha256": "b0abefad987a4072a9e2323cf3b97a4ff09283904fd0870387fa0aae67ae1927"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon Executioner Sword.txt",
+          "sha256": "302dded2a71c3c8cad9f2f8fdf975fa2306101e044340107fb9de9570bdcbd5d"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon FlangedEveningStar.txt",
+          "sha256": "7e0db43696f32dae86a8d1b19571ffd74bef07d19644520bc9174bd66bbe1fae"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon FlangedMorningStar.txt",
+          "sha256": "d541c2902bb0362ed10bb19289fe44b038a133c36c43388ced6008136c0b6333"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon HeavySpear.txt",
+          "sha256": "debb136a21336776fa83e225e83fd609a926bb70d0f2017f3c51f3b6ac4a4dcd"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon LongSword.txt",
+          "sha256": "fb1566d2b398edeca031ee12de727de5a401bd918210eb1b7a1ee05b25d0d206"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon MesserSword.txt",
+          "sha256": "78a518613e4a66ed13bb93b29d7ebf11ec06ac6884c3b580bbc82bf382773d2c"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon PoleAxe.txt",
+          "sha256": "9184974980611b989bef15ed7a0103edc5fdf5c27826008e2b27437998c81f52"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_Weapon WarHammer.txt",
+          "sha256": "907fd8b5dec98760dca5935c8f3b9977f585a03bb43632b87cd4643fe9f3b3c9"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_recipes_OtherClothes.txt",
+          "sha256": "535e0af594432fb1ea3c8eece8e65c1c760de29d5ae98341547b954be4213bc1"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_recipes_Weapons.txt",
+          "sha256": "cef3c2f860e54237caf2fdfc9bdcf301fa7a44db12b51527514ad713d69d1a5b"
+        },
+        {
+          "path": "42.13/media/scripts/MedievalZ_recipes_blacksmith_armor.txt",
+          "sha256": "85b3c18db6bd4a13c594b3497c2e7544446d0d1ad2e4aab74bb4a7c7c384e6c4"
+        },
+        {
+          "path": "42.13/media/scripts/SwordBeltAttachmentPoints.txt",
+          "sha256": "4784c2294238cc834a74a3bb08aab5e20df4917c3aab6624f5255877f02d4103"
+        },
+        {
+          "path": "42.13/mod.info",
+          "sha256": "d2a89a30aa020b77c08c4285802d85cc71a745770ad721adf5aa12108c8ec32b"
+        },
+        {
+          "path": "42.13/poster.png",
+          "sha256": "5308d628dbdf05b686d97a19a9a808225345ee08acb963f4218595141272cfdc"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ArmetHelm.xml",
+          "sha256": "8150a208ea72213bd13730d1ba662c6e2d85ddc33608f1c6da84e972e0403c7a"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ArmetHelmOpen.xml",
+          "sha256": "758b5594e9105e2e5cadae9b9717a26580353765f1ae8158d67c9d63e0765488"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ArmetHelmOpenVisor.xml",
+          "sha256": "0cec4786e9573d48c3faf73cf5de76be44c5f32980ea511b1cfdc0a65664d05e"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ArmingSwordBelt.xml",
+          "sha256": "8205c8d7206b2cd5f6c249c78b6f15cc7c851bb75addbff3ed8177ace186843b"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/BarbuteHelmClosed.xml",
+          "sha256": "7ddea11520342a409faaaea5c74a12c7da65b149fc292732acf4c0e9bf3179dd"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/BarbuteHelmEmpty.xml",
+          "sha256": "757a6b9ad6cf2b67724a87cbfd010018218440fe36225e719b2c75cb903710d7"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/BarbuteHelmOpen.xml",
+          "sha256": "39f2ed9c5386be809ddd8396e8b5605f13a05fbfa582c1fcbc0896172b5ade0e"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/BascinetHelmEmpty.xml",
+          "sha256": "e82b3ade59f41ddb1e7126029aae4b55418561618256efab890591774b956f0c"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/BascinetHelmHound.xml",
+          "sha256": "d4d19b6b487888f4a5c974fbbfa6bdf7b2345365665b9e2f8bc28defacb7a664"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/BascinetHelmHound_Open.xml",
+          "sha256": "dd56a28dc278fa81da80fc4b87f11cc95eaab818d934a695720d163130bd9ab6"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/BascinetHelmVisored.xml",
+          "sha256": "d546ed3cf637b8f3600c71e9a93f2820c714914699e15bebcaf264d388b446eb"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/BascinetHelmVisored_Open.xml",
+          "sha256": "6adcaaff2a321e9939f4fce5bdf4d9313a5e83f0abc2cc01980a4b52b5198b1b"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/BastardSwordBelt.xml",
+          "sha256": "2501e18f58d99487c283b89752dea4776d04cb3f86ce04639c650bbfcb2455b9"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/Brigandine.xml",
+          "sha256": "954054527a0d4829bd72b8911913747a3ab65da5c13207bdf4e9c25ac7cf1877"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ChainmailCoat.xml",
+          "sha256": "974be483f788d70ddef1e5353c9231a3375683edbec4e8964d4e48da26c7a38b"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ChainmailFull.xml",
+          "sha256": "9ee4d9b192d3e9fef22b22e7c601689cc45831a51bb97b8dcc57c382d9da9807"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ChainmailGorgetDOWN.xml",
+          "sha256": "071c245433bd9f513ade40ad49f04ae5cb96956135e98c7a0d8e69dcc3f7331d"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ChainmailGorgetUP.xml",
+          "sha256": "a4e2e82a490231a267061b7777f081e9c3d66dc2c13ba99d9429a3846918a657"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ChainmailSleveless.xml",
+          "sha256": "0ef413fd17fd3b2704062d46a3e372506831eabf1f47ec01e662fd8497e8b377"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/CoatOfPlatesMZ.xml",
+          "sha256": "8ff97a7721653ff7e4f0e0814bb8f8c8594f5a0334a7528ad2cca0ffd9ba849c"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/DaggerBelt.xml",
+          "sha256": "d11d3d5ef014229576947f70a261c61bcafcb5efc40b802f16f11f108734fce5"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/FlatHelm.xml",
+          "sha256": "d40964b8301f88487bb83604df1e9efe1b6db62019fc93745405534ebd776e3b"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/FurCape_Down.xml",
+          "sha256": "5208055f09157dcd4a5a8df4147e7215b24cef543f621ba4b897314bf306bd66"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/FurCape_Up.xml",
+          "sha256": "c27bd2eeb64054db8844a1d0930cec51d6bedadf878dd542091d68c90c3d3ed2"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/FurCape_UpHelm.xml",
+          "sha256": "80c7c76022e1bb457077ff1949485ffdc2744076e904cdc5e30ea5e3a0eca788"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/Hauberk.xml",
+          "sha256": "68519c941112b0f4be083ef09b286ce1cc4cf46d6ea5d16002a5391e6d5df054"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/KettleHelm.xml",
+          "sha256": "639aae28158d5d4c73bdb550d5274e36de2843ddda0f035cc32d4cb48dcd2029"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/KiteShield.xml",
+          "sha256": "64e75c5158bccd967080174f77fe766996feb683f3b1f013a637726bc1ff1bd3"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/KneeArmorLeft.xml",
+          "sha256": "d24671a5e99b8fe91cf78103c85029df6bb4b3bc311abf5703f7241d3a5330b4"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/KneeArmorLeftThick.xml",
+          "sha256": "a4219725e61506a53a8c32079e50769539208a2ae1f98bf00e5d172c8d5dc8b3"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/KneeArmorRight.xml",
+          "sha256": "3ceafb053c5cd1417893f2eb981c1d4a0db485bcda070239a9356a51b486c091"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/KneeArmorRightThick.xml",
+          "sha256": "d985127305fefc880775c60b4af42663ed614f8c5f0f5f1a7517adc7bb0877eb"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/LeatherJerkin.xml",
+          "sha256": "75c4606f6eb918579e1efbe5d2fedd2e51f952014ec0b34f15191e57ea6bd1b9"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/LeatherVambraceLeft.xml",
+          "sha256": "d263205a79e8be050aab5758a104eb913d7cfeb5b7bc166ad64137caffd122d7"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/LeatherVambraceLeftThick.xml",
+          "sha256": "6d005a632f50323638fa4bae1acac059f80d97b66a64ba4d6280c3723d4587d2"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/LeatherVambraceRight.xml",
+          "sha256": "0b51ba712829ce57f875582b9f01c7907780f629c4fbacba3be162c86ca17338"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/LeatherVambraceRightThick.xml",
+          "sha256": "81a85dc09c8d75b5fc8b9d5aed00580b06871122c95bd8b25f4b250f0ee6acae"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/LeftArmArmor.xml",
+          "sha256": "8a795525ec60c9f23b795b606534d31cdca4b021028c546206b794874244ebb7"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/LeftMetalGlove.xml",
+          "sha256": "9710d14886ca6d2c76c6999238d0ba63e765162761918b0382c7f7ac3296defd"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/LongSwordBack.xml",
+          "sha256": "f5059c4dc00dfadaffd6b726198dbb6eabf69df0c5c59e008affd43d5b094850"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/LongSwordBelt.xml",
+          "sha256": "f6b8b5aa221b6af0ce17ff22b08601e5487ca5773d0ea689aa8c27b7ac9bd415"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZCape_Down.xml",
+          "sha256": "bb3c62a2188cb4d98ddf7c14ca37bea55926d922d8db1def27447f89d8cd997d"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZCape_Up.xml",
+          "sha256": "7d00524083d3adcebfac9070b030a9c28624e95f19ae9b2c8e914c97f7812fca"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZCape_UpHelm.xml",
+          "sha256": "c059a5af650b64addf877b1841f4893b67d093123bd00b6476da7f1e5c4c7681"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZCuisse_left.xml",
+          "sha256": "b92fe89d713b873a2b0a4b893c8ae5fa6872f1341fb59d221f06ea47b3909e36"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZCuisse_left_thick.xml",
+          "sha256": "5d151d285595a570b5f3d576fb5233d1bfa99d311696773d421b3f2ea088bc59"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZCuisse_right.xml",
+          "sha256": "8c88dc61df79a4830958c9f264f8e70d4a4423ec6911f655ed15fb3214a8a94d"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZCuisse_right_thick.xml",
+          "sha256": "8113e497e4561956124b8369780177ecc3861157d5e9873810d7a1eb0432c9b6"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZGreave_left.xml",
+          "sha256": "af2aeedccc402926474183eca8a791f44d45a4c2d94de2eba73f48f64548a14a"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZGreave_left_thick.xml",
+          "sha256": "4c748d48f4e353550f1dacbff03cfbab2571cbb8b06a440d500ed1a0e8679c49"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZGreave_right.xml",
+          "sha256": "3776b414debb0ecac8413406da26be6887625a466beff56e53ca280c6215f5ed"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZGreave_right_thick.xml",
+          "sha256": "82f88693912c4e433f0c7c19f1086a0a20bcda54c3cb482163a6192cb96f6b00"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZLeatherGloves.xml",
+          "sha256": "50f43c14f534660e1135b0957d1a1eb6dd46ff82e887ca1302f6fa11847b63d9"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZLeatherShoes.xml",
+          "sha256": "f58529aa4fe5044b51f4bffbd5c5f049b5e381e29ea6d8a236084371c42072d9"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZWoolPants.xml",
+          "sha256": "76d2aafa829c541c1d077ce95c0d078927641ad636f27f96c63cd462eaa6adc6"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZWoolPantsThick.xml",
+          "sha256": "3f0e6d60b157a4a6e3221a95d65617dea2fe026738ba476e065413ab70f8319c"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MZWoolSkirt.xml",
+          "sha256": "76066b9fa18f8a09cb0557130496c1a75a62da908f9c4c956640f7e09f522bdd"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MetalCuirass1.xml",
+          "sha256": "b6cbc97de542f60f5dd0a108fd84204c734e7dadaeb1ccb654aba18b94846953"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MetalCuirass2.xml",
+          "sha256": "5b1bd7527a2548a807d7709cca5f573ad6d49de5f12699c5646aa005546a9981"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MetalCuirass3.xml",
+          "sha256": "77b368000a235c03743af55beddf9d62eeb49aba1fe14931ceb8ba5ea0a7be59"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MetalSabatons.xml",
+          "sha256": "d6121c19e9811f199f6a461cd6101da0f9d6038598ca6ea78ebd003245fbc97c"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MetalVambraceLeft.xml",
+          "sha256": "c43d58ae8fff15060b7f21dffb1c5a2da4fab0cd1e417dfed8757d85afc2707d"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MetalVambraceLeftThick.xml",
+          "sha256": "36958ef2425e572b8369ef6d797e14ef3e0c77ecac0e7009f41fcce7c5bbf765"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MetalVambraceRight.xml",
+          "sha256": "f687741c3eae949329b8feb5a42d8d972c399246d1729d49e12bdb481450456c"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/MetalVambraceRightThick.xml",
+          "sha256": "2c3dc22e7b90c64962ad2852134f1252b6928f433faa871dcd4e94d5f516cd21"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/PointedHeaterShield.xml",
+          "sha256": "aece80290c8a236fffdc09ee52ce6a82c2170140212bfb56dffd8b2723c0515c"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/RightArmArmor.xml",
+          "sha256": "513c769d42f479dd5d11104e5fcb80eeeda6db586ec7ff8b198f9e42da79af18"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/RightMetalGlove.xml",
+          "sha256": "0b8a8f21d44d4acb429202a52ec5e96f71cf47ea8037a7c207612be448e7514c"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/RoundShield.xml",
+          "sha256": "981c1fd834d831bb0e9987a543116ebb8a510a61b7cd191e068ee95a025089b9"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/RoundedArmetHelm_Closed.xml",
+          "sha256": "b1582d915a3426bb5adb89976485886ea6466049b3a9ca22a911e25d82db53fd"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/RoundedArmetHelm_Open.xml",
+          "sha256": "8d3f28487731d6a6ed3e2efb4645e64a85a5fe89f0abfe4aa47ceaa5e1f67eec"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/SalletHelm_Closed.xml",
+          "sha256": "f653e15e98e8599f78aa77faf181b8480fedac0c2b089363b69a4fed0004497b"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/SalletHelm_Open.xml",
+          "sha256": "20f7682d2e3c5eb28c805dbacd84440c7401b8331f6defdf5090843473841042"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ShoulderArmor1Left.xml",
+          "sha256": "a7c071af19b1c4db0b74d9dbbda9cb0df0c3efd5a4d77a4c7d28c6e3c61095b8"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ShoulderArmor1Right.xml",
+          "sha256": "5d1ccff65142609fbbac39dea8996b36c97c9f94971b763d0c30fb3888496e3f"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ShoulderArmor2Left.xml",
+          "sha256": "fb0b2dc2495b928138c1bea36a0abf0642ea720e9d5ddbb99800408fc7d5e57e"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ShoulderArmor2Right.xml",
+          "sha256": "1905a0a82da48a5af6c118821ff878b2af0539729852c3a82f972f6e05dd7510"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ShoulderArmor3Left.xml",
+          "sha256": "4f3f6f664648d316c68c445073383906b953eccfdf5fcbe5e3a7b6613749c65d"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ShoulderArmor3Right.xml",
+          "sha256": "4085e9dd532cf10b01cb32f1ce7f54fe9567c53c7d13e79e9d87d4f5bdab4589"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ShoulderArmor4Left.xml",
+          "sha256": "a8bbafc9d036c5a3100cf6e5893dc288fbdd13a8476a25a73ceea59e985f4ff3"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/ShoulderArmor4Right.xml",
+          "sha256": "684a30346bfe5fadd77a9cf32649f843408e4a2cec4ca21f5dbb80adb7aba628"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/Tabard1.xml",
+          "sha256": "f916355a5b3be86b6eea4cb2401385f4b216e425ad6f2fe1afd79735c15f4af9"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/Tabard2.xml",
+          "sha256": "c0a5b9b1a5cbe4d5266c9379fdbf6a89b8a090ca30262e085d1ac718b9df36bc"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/Tabard3.xml",
+          "sha256": "911cca37aff33bc06e74d34e72fb81441e5771cdd5747f166231eebd8fe7173e"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/Tabard4.xml",
+          "sha256": "5b760f25d8b15cff7485fea65ad788e0abe755126e6e9f354d763fb7b0eb00d6"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/WoolHood_Down.xml",
+          "sha256": "095abc7502f63dc28a58aa61c14158f70d92c5ee31998415af9b79cd019a752c"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/WoolHood_Up.xml",
+          "sha256": "36430c8f0e42f2f9d93abd418bd9fa73afef2d7cc6d753ae082f371ee6fdc470"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/WoolTunic1.xml",
+          "sha256": "b14f7d159a2a57fd09de75c584e9f94327d4a696152a3f2083a7c3ba06262515"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/WoolTunic2.xml",
+          "sha256": "1b0db0b199b1cf718286a8c4c94ca4bb9a234e85758983a90f608a6a7da4f40b"
+        },
+        {
+          "path": "common/media/clothing/clothingitems/WoolTunic3.xml",
+          "sha256": "dbfbe7ea0d8bda6b743d055b42ad23aff953dbd391c36a81daf68a2754bd23a2"
+        },
+        {
+          "path": "common/media/fileGuidTable.xml",
+          "sha256": "a0b624219b3e9bc969f2871153b5216e5fdbd1a1fe813bf9b4dad0ded50c3cb9"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/ArmingSwordBelt.fbx",
+          "sha256": "38988ba8794ddce79039ad4bc9073ad292ceae15b4429b571e42e5867415652e"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/BastardSwordBelt.fbx",
+          "sha256": "3be3ad028e1aa3efce315ee0e1316580f8d490ec8d0304e98ddf2ac87daf011c"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/DaggerBelt.fbx",
+          "sha256": "2de4280cb936f3f3d9fda798b8e51cf376eaea87c0e5704338f844eb1ad372ee"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ArmetHelm_Closed.fbx",
+          "sha256": "af2cd4a1e8d21c62c4ce9eeb833864728caa2704994b914f4672f9d7fbdffcfc"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ArmetHelm_Open.fbx",
+          "sha256": "edb63328fdbcf21d0cf312b271b017ee3ef8e262a1aae5105885307a815cbdcf"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ArmetHelm_OpenVisor.fbx",
+          "sha256": "65daf08c4728c8cc6966f269e23cf5b9566315ef684298e855813dba263b4c4c"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_BarbuteHelmEmpty.fbx",
+          "sha256": "c02153f7aa07e8e26e3991c3bf27e8b1ac6330d5fc900ca1b7870b4ae402c2e1"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_BarbuteHelmVisored.fbx",
+          "sha256": "c03e1581374e8f349e138ba0a514326ba3b592cf904f284bdd7597ac6e414e14"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_BarbuteHelmVisored_Open.fbx",
+          "sha256": "c80f6fa87f6f5e479a85f342040f645144d615ab07e6791f333f5ddf77b3d249"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_BascinedHelmEmpty.fbx",
+          "sha256": "0d087d765b370efdba56865ae921502a93a160b634aef30ff4541bd6886dce99"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_BascinedHelmHound.fbx",
+          "sha256": "a4cf16f209ede19bc2c1e1ec9574c68e075d55bd128800836da8847a6edcf872"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_BascinedHelmHound_Open.fbx",
+          "sha256": "42f944b1f857b6bb0ec4a3e2bbf2a83b92dfb10a173125a0b85da83f358354f8"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_BascinedHelmVisored.fbx",
+          "sha256": "539726533a9d9339577da9b0e3dba48a0c39cd29f80a31b78520ed8812b36090"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_BascinedHelmVisored_Open.fbx",
+          "sha256": "2bc97c2f6c3ba7e8f3fe8672ee709052351650de2fbdbb979866aa19c2c3abab"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Brigandine.fbx",
+          "sha256": "8e044eadd95bca401da6c1f01b943c9e0a83e6009dc6855509c5505ac1374469"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ChainmailFull.fbx",
+          "sha256": "90ea4f74889f9b97bd85ee26f8433ad3fcd0677138df2e9622c0acbaa2f2f8ec"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ChainmailGorgetDOWN.fbx",
+          "sha256": "adcb9de94afcf4bb176a456a75d5191527cf6bd3f736291aeedba9876156018c"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ChainmailGorgetUP.fbx",
+          "sha256": "eb0882d62832f960965bde52816fc91b420d6079e2cacd45bd90a14a3a290769"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ChainmailGorgetUPBef.fbx",
+          "sha256": "690772087cc66c6669d2c8c3d38cb536441fdfc9a031659dbc94464a7018354f"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ChainmailSleveless.fbx",
+          "sha256": "968a8f329866df6051485169849b798b57051827cdd3d53b0fb33e1488e38558"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Cuisse_left.fbx",
+          "sha256": "f0957fdc355d5a7396a37bdc0d0f32cca774526c05d45c0d053d25edc9c64233"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Cuisse_left_thick.fbx",
+          "sha256": "09aa22aa66b9987a8fc849dbd0792fc6fa1046552ca60bd7902609b683d4bc74"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Cuisse_right.fbx",
+          "sha256": "e4afb238a22205ddfcef3bfff2e01e7539a67ee3d6067d09f93a2170c9c3ef00"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Cuisse_right_thick.fbx",
+          "sha256": "65e469aa5cd8d001e5313dd4a6ba55cf3d7dd7083563d289fe2dd9b4bc268a62"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_FlatHelm.fbx",
+          "sha256": "d88825f3e719ab25fe0697cd946fbdafd0afc81e1cbe881dfcc1072bb671a278"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Greave_left.fbx",
+          "sha256": "9582b3e72c36dc284cd6d49b0c1ce020c883bb594cb0ca3e7b81b81bf98c4f25"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Greave_left_thick.fbx",
+          "sha256": "b6c20c4e42d466d690274d8a894e84bc6262330dd7ab0470c370628d6c820e3f"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Greave_right.fbx",
+          "sha256": "8952a5b9aae935a3ab054c84bd7e70b0f2d326b9657ffc543c9428cfc95b9390"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Greave_right_thick.fbx",
+          "sha256": "15eb41ba390bd1ecccf110e94ab86e90280cc9ae410ca0bf3263d2f2681d6886"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Hauberk.fbx",
+          "sha256": "e969c293bc620890023f2e1618d8b8d1a08a010b644be65c265d52c94367de85"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Kneearmor_left.fbx",
+          "sha256": "4d3bcb4a2a1272254a4d84e0448938c9940b1e4507ad5966b2e783dd9fa61e7c"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Kneearmor_left_thick.fbx",
+          "sha256": "de1cd2c6f61f4c699f06ce2f0193c6fc0f1c3fdd6e5686a89b30ad685305dea6"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Kneearmor_right.fbx",
+          "sha256": "874682a748e69c01f4cf9c7f85759e6261c091b8f69cac91707d6d045d68d347"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Kneearmor_right_thick.fbx",
+          "sha256": "4a45a2a6de3ab5bdd5c099d90a670c2edf72152ef385b868d9475b118eb16771"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_LeftArmArmor.fbx",
+          "sha256": "397dbd44bb092d04d09a0a32489544ed255a2227a2074be8906090d64189bac0"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_LeftMetalGlove.fbx",
+          "sha256": "3ccb4acf66b5ea4486752734a0e8244aaf406088cee664cadd9476e4647aae42"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MZLeatherVambraceLeft.fbx",
+          "sha256": "8f21f3d9750ae9c85f24e623b15dd93aa8c27ec7846c80eb4372c10490b35579"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MZLeatherVambraceLeftThick.fbx",
+          "sha256": "2e32e40ab35ff361d1fd5be7cf76bf34ba9a2732cb968a9641f934506ffb9881"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MZLeatherVambraceRight.fbx",
+          "sha256": "c27ff76a2bd332dbecdd5bddec0d40da043659b3d8c1aa0979710d17abc3bbb4"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MZLeatherVambraceRightThick.fbx",
+          "sha256": "9cba913347ebc82b42479f66e5c1f8f78daeb3ff61b8c0a6a19d123975075e58"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MZVambraceLeft.fbx",
+          "sha256": "712154271a64fd9b3b1db1ddba7945a280dca539db6c9574d4eed0e75874b8f7"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MZVambraceLeftThick.fbx",
+          "sha256": "064635bde4539cad916f65c96888be4dc6c80fe4662d099549f56bdc4363a0e8"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MZVambraceRight.fbx",
+          "sha256": "ea10bcdb721883376b5dc2dfcbf85844ffe05c2f8f506760df16e915fe0063af"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MZVambraceRightThick.fbx",
+          "sha256": "434be91c9ee51024417b38788e20f25df604ee0e33660a776d301eeab6dffffd"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MetalCuirass1.fbx",
+          "sha256": "fcae88a8d4f28af94f369b1a98bfa28a3fb605fc334821cc756cfe24b1998938"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MetalCuirass2.fbx",
+          "sha256": "1c51411e10f786e3a1ec4c38640f2b72fc22f1c4974f34f620d1bb8e3556a017"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_MetalCuirass3.fbx",
+          "sha256": "005e98377425031d2bf953a3c38265e8dcf3daab71948283035b0f13016a4f8b"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_RightArmArmor.fbx",
+          "sha256": "0ce810de76d32598a8b49720a931e698acfe84acf26f3eafd67decf4c425c555"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_RightMetalGlove.fbx",
+          "sha256": "c13bd0e62370697c533b213ad342cb551f81e11712fbf30c92d2ed2542997ab9"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_RoundedArmetHelm_Closed.fbx",
+          "sha256": "e1ce37c300ec1c59b757804638ff479194102ee88e9f7e1299d2328861067f7b"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_RoundedArmetHelm_Open.fbx",
+          "sha256": "01ff5b67ea4df87f5cb74bce3dd5e3f8942540df364927f7f1958a7232ffcde4"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_SalletHelm_Closed.fbx",
+          "sha256": "6c56e7d5b412a9db50286a6983b25ca531a04719ae7bd8c154f165e1b02106d6"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_SalletHelm_Open.fbx",
+          "sha256": "b3b724d926ee8d8fd5343eba07608957f088883fc6dbd6e74bd28c7880c9971c"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ShoulderArmor1Left.fbx",
+          "sha256": "5a1d2ff21f40ba1c19368cf471d47faaf4e6d826af3a1450e1816b964e061ea2"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ShoulderArmor2Left.fbx",
+          "sha256": "0529bae670132dc5acf92303437e00877642cddfd8f335e161994035dc046442"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ShoulderArmor3Left.fbx",
+          "sha256": "ff74096b5ace2c8a3ed12a7324b728ba78aceaeca3a768b16b260c286e2394f0"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_ShoulderArmor4Left.fbx",
+          "sha256": "0a0e7224632097db0314eab00cf0028c722a9dc55adcb685a553479a7795fdef"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_SwordBelt.fbx",
+          "sha256": "29a8357390fc47ae7173adbf4d3dfe68bbbf582328e935b20852d343d632a796"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Tabard1.fbx",
+          "sha256": "cce80ad2195db1b1735b323cf9cb64c763929614963ab1bbd5bcd637470b08d3"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Tabard2.fbx",
+          "sha256": "96830447ee2c045698ec582a79351ab8e2b1522c9915ad594ca3fd637aee3e90"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Tabard3.fbx",
+          "sha256": "167a1539dd47526e610483e1c8327887a9b34507e3c72ad0f771f428d571b98a"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_Tabard4.fbx",
+          "sha256": "3d04ca7a0c984a39fc2cc81ecae2fda479ef49d1c63fc9f60e52ab4e234c26fe"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_WoolPants.fbx",
+          "sha256": "a3aa7bd03ca97fe7492521c13d2cbeb72727eebe09ad0906b1a6d123c3ef845e"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/F_WoolSkirt.fbx",
+          "sha256": "12314e7b4ed2ceec4ca2fc6c3a69a0379f2b056f3b7a6cc8079ac4eee24d8da4"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/KiteShield.fbx",
+          "sha256": "023faa7344ffbd0fb04d639bdf06267775e281724b2cfd096ed6b6e8a65ca404"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/LongSwordBack.fbx",
+          "sha256": "d745649224fec8c186b10e0c221bd9604ed48ce81452fcb6c72547d6eabc4059"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/LongSwordBelt.fbx",
+          "sha256": "259b33d252b614fffa106235bd4add27e3113c29529a514f25239965405e2e32"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ArmetHelm_Closed.fbx",
+          "sha256": "32e8188d81bc5c2ae61e8fd70d6774874cff55d01a00155e1893298d021207b5"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ArmetHelm_Open.fbx",
+          "sha256": "e4e71fb1c5916246ff159f7aad7f3a58ee99b2abe5fbbe3fe79f34dfe2494bb5"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ArmetHelm_OpenVisor.fbx",
+          "sha256": "29d718842f8ea8d00252e8f24c850d17f88f7ecb27ed8ce0bcd690bf08b88a27"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_BarbuteHelmEmpty.fbx",
+          "sha256": "63db05f6aa1bf947f0a6e76dbe6150e741d018589cd9462b5ea0b66e75bb68be"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_BarbuteHelmVisored.fbx",
+          "sha256": "a98c557b74353f1c05c964e84e2e105dba7bf12a89f83e3fe73feb059f65e96f"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_BarbuteHelmVisored_Open.fbx",
+          "sha256": "bb0bd046497c38af63eb6984453c4c8802b67ba126426158443023e292090d01"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_BascinedHelmEmpty.fbx",
+          "sha256": "70e0c419094f2f4404201e6f0a40f36ee33321d2613deb2332f8390ae36dca05"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_BascinedHelmHound.fbx",
+          "sha256": "95ec346999ce3dc47e6f9d81642a236aefe5698ed476970dfea302edf80c4ef4"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_BascinedHelmHound_Open.fbx",
+          "sha256": "812884719bec643f32258610a2049bbc52836043f01a2f6aba08ec4a847c8adb"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_BascinedHelmVisored.fbx",
+          "sha256": "d7c96d3e8720bf1f59552c301d27134e69849654a590ef2a3b6b6a7d23d9aa4c"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_BascinedHelmVisored_Open.fbx",
+          "sha256": "7bb22cd0f06d4fd63107c3e83fe8700e2181fc07ba032424a9fc2d291fadfd82"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Brigandine.fbx",
+          "sha256": "661d060143e44510f1c12bdbaf821878f945f8870f9313830300b7dfa693a08e"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Cape_Down.fbx",
+          "sha256": "cb6b2d85bc9ed8738b250741f09b4eb90c36bdae50d0f048ee244d84854f7c77"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Cape_Up.fbx",
+          "sha256": "b7bfcc6e2b454bd51ff5396e6ae899b7dec688bc30d0061603b37489f95526d8"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Cape_UpHelm.fbx",
+          "sha256": "5a74989dfa001983fd5450a357df06734c56ca5ff5e74154b9758dfe0aa2b825"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ChainmailFull.fbx",
+          "sha256": "b7cadd2082fa2b160b7c454769a1623a0ad505a8b9fde3644b32f9452e518f85"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ChainmailGorgetDOWN.fbx",
+          "sha256": "062159151604760b74434bd1577d7d275cff3446c2f0b182f9861d0ede86d0ff"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ChainmailGorgetUP.fbx",
+          "sha256": "1af688e4ee4c9c6e30f8352993056ce3bce148ea07d1424f15f8c6c50e3499ef"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ChainmailGorgetUP2.fbx",
+          "sha256": "cf9bd9530840728fea6f72a10113e83ff9d036d633b6970ab4d9c6dba1e13ab0"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ChainmailSleveless.fbx",
+          "sha256": "40d8493208799ac1e037a0038f2701c820bb8b04d70eb621cc8c989743cb7aa2"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Cuisse.fbx",
+          "sha256": "c7504395167a7ba3f74e4f272b381d9ad2cec589a2eb49242f76c6312b04a39c"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Cuisse_left.fbx",
+          "sha256": "b8019cdd29f02951156052f392af1284faf31fe20e7ea90c629ac64c09b0312a"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Cuisse_left_thick.fbx",
+          "sha256": "334bfb429a8205ff18369d5fae5b78a04e888b8c478ae6ba2eabad7a7af770ad"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Cuisse_right.fbx",
+          "sha256": "51075fd954d57c2437801a12254bfa3ec569a4939c27e665c1017fff3f5d4e4b"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Cuisse_right_thick.fbx",
+          "sha256": "9f19b62ffefc231f1121d0042b58a9fe937352478f5482e252f418ffe9dbb895"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_FlatHelm.fbx",
+          "sha256": "daf5ec7c21d6ebef17c29bdefdc0de62f3bfba5de15bbdd0791493f48a0c55ef"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_FurCape_Down.fbx",
+          "sha256": "bd95e887f73ffd0a4fc2ed05cee4035af99c3ab6ce2e90f7c9d5d958080919f8"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_FurCape_Up.fbx",
+          "sha256": "ce6853b0d49c68145ba08d1f4f102f00e7ec8869d97a43fc81e3bfa1945d9c5e"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_FurCape_UpHelm.fbx",
+          "sha256": "10c62d5a9315c8d45e5c585f1f84e7c9b7f7dd762931b676878b623314db5afd"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Greave_left.fbx",
+          "sha256": "ed269225ebac9084a5c178caaaafab7ff8089b9120bc15d897b23cbe53b5fecd"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Greave_left_thick.fbx",
+          "sha256": "55acbf71158e6adb20bfa21c0bab8c81bc59fd2a2614a1dde11a41016a06fdcb"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Greave_right.fbx",
+          "sha256": "a1f8fbae563a9faa88fddc196ed8bff607620b4cba48d4234a02b4825bb7f49f"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Greave_right_thick.fbx",
+          "sha256": "e7b250bda6661634097259350eaea2fdd357461edd92bac70bb32ce40fac2e33"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Hauberk.fbx",
+          "sha256": "3c3a960d63e8dc7ee926c65d76814b350e7e787c64614e545c3f8515535ba3b6"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_KettleHelm.fbx",
+          "sha256": "ae2aa33451e714f581b62b2e754060c82feaf06ea8ac14d02555d0d58b613bbe"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Kneearmor_left.fbx",
+          "sha256": "419ace1264fddac7b3b1c7e03ac2d651e5c7db339672546a07102abeb4db7bbe"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Kneearmor_left_thick.fbx",
+          "sha256": "613c6dd1632de7db09d531b8e120408630120a0fe8e8623ed85c1d8f120b71a7"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Kneearmor_right.fbx",
+          "sha256": "b8fe54e0e50d12e64c6ee9ad0dc269c0f162054af29fa54fe6fbfb845a78d62a"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Kneearmor_right_thick.fbx",
+          "sha256": "8ed40fe066c6d76013559f64a1a0fc63ba82979375b21a74b0420ca4713822bf"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_LeftArmArmor.fbx",
+          "sha256": "49639ffe9b7fbf2fdfcaed6784c757f36868260fc0d29686ab6739346ede4844"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_LeftMetalGlove.fbx",
+          "sha256": "81195c65ff37b5866a86387a5f24fa696e2f3e79b2a9d4f596be26017be8315e"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MZLeatherVambraceLeft.fbx",
+          "sha256": "9bef7ebad79e21bffe546d4a6fb85686d0368423921519001516e57541c3081e"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MZLeatherVambraceLeftThick.fbx",
+          "sha256": "08dd63dbd7e187502ef4bee8804a363cea8648eeb7e038c3fbaeb6574fd2c66f"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MZLeatherVambraceRight.fbx",
+          "sha256": "c9a7af193211ffe3ed50e8ff488feb89a2b444848acc0070de7372bf1dd2dcb0"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MZLeatherVambraceRightThick.fbx",
+          "sha256": "cbaa2087811b1eab220762a09bebd77609e548be4bebcc786a4fc41a561aae5d"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MZVambraceLeft.fbx",
+          "sha256": "43def07db3868d5d3e097c6d024142b7963a3b9ee6d034f42acf138935626992"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MZVambraceLeftThick.fbx",
+          "sha256": "afaf40be0fbc6e495f89ba1a1c5d4c70048d9cb2fd1e5dfa5bcd7db765745eda"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MZVambraceRight.fbx",
+          "sha256": "d1a4833ad99f328ffac4a490548c7bf1216519737f611afefae28a595f00fb04"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MZVambraceRightThick.fbx",
+          "sha256": "9b65a40ec03eb9fd0f8bc1e1d9e5994874cdd952423bb2821885738df610a2f6"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MetalCuirass1.fbx",
+          "sha256": "20ad8b14cdcd7e63a2a1217b02af66e26cd99b1dc21e36915f1efa4d3ab45b8b"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MetalCuirass2.fbx",
+          "sha256": "7919fd8a1d946a99a884eeda922241c0acf35b9db81ad7ea19ae931aaa4b8783"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_MetalCuirass3.fbx",
+          "sha256": "a76ba0a71a5b6e278f5f1f8ea158ee48ba9374369eb8d21f56bdd4d64be19a0a"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_RightArmArmor.fbx",
+          "sha256": "e823d62138848129030d3e54802d8a240f572c357f4b9b2b05d144fcad1b9f93"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_RightMetalGlove.fbx",
+          "sha256": "3ed35466eab7f1260952dba8daf8ce9b88d13bdfb7430725e7cacb15fa9647df"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_RoundedArmetHelm_Closed.fbx",
+          "sha256": "60e7f97c21bf6447414d20bc5463cddf22928d8f64e7471bdeb38c9e7124c35e"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_RoundedArmetHelm_Open.fbx",
+          "sha256": "25f44cb98f894afbab8a0132f4661c8adaa852fc6ed01ba006bba3c75cf349bb"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_SalletHelm_Closed.fbx",
+          "sha256": "c28785be4c958cbfd573c0036aaf1dc3bd27099c4e3ba56623cd2ceab0a60675"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_SalletHelm_Open.fbx",
+          "sha256": "d605db4095c77b7a421a929c8cfb2a9371e2077d50cff4641785c3b876849b0d"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ShoulderArmor1Left.fbx",
+          "sha256": "0f796effa8b8c1c39eac9270f544d4cedbadf9f1946d090502612c7a6a3cff5e"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ShoulderArmor1Right.fbx",
+          "sha256": "0f1284c47de30f095e0e386fcac27e82c9f02ea6ea6f077e1772fc931e0c9665"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ShoulderArmor2Left.fbx",
+          "sha256": "a2cbc925d520c7938842c0efc274ebd9b4c7b9fe2fd3dbcd2849c1cf4b0d6034"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ShoulderArmor2Right.fbx",
+          "sha256": "d1cfde0a4cf139f0d676f982cf069cc7eb9281501baedd2b01e4723118e42eb5"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ShoulderArmor3Left.fbx",
+          "sha256": "4452e14199ee9a50877099b7cd26d4968e3882828de96399c96d95ed36712322"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ShoulderArmor3Right.fbx",
+          "sha256": "d53ac9c99eb1a908d5e0b14a9e354f9c887c1a98cf887a5c019b5751f8468b46"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ShoulderArmor4Left.fbx",
+          "sha256": "b80ab18971779739b8945a725962bb7f27bf51a92d2ed9fd72db38ca994dc84d"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_ShoulderArmor4Right.fbx",
+          "sha256": "8b547fd184ad499cf76cda4d348bd33d7d219c9aafb31611d4b2d19c2627c1b8"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_SwordBelt.fbx",
+          "sha256": "1a08664bdf26b2309f30c914f09d5cfd419e138e0dcf8d65a8f927ebe1f19caf"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Tabard1.fbx",
+          "sha256": "d878d0a080c8f692f54098ce04cd2a3b5d1da2e1d736108a4ece5e4418681837"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Tabard2.fbx",
+          "sha256": "6bf0b8ca8c65cc81baa0e6fdf33e8b6b0beb4b960e3efd46a9ac92acad65db7b"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Tabard3.fbx",
+          "sha256": "1e3f1f268f69978caa997f9f201cdeae06cf1d8eb90e569355cf993c4438397d"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_Tabard4.fbx",
+          "sha256": "03c8c77ecaf20aca444c01c286597de8780e33e3cf97e0ba7a49724b5caf33a5"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_WoolHood_Down.fbx",
+          "sha256": "b335d2015e284bfaf668f92c6a1344caf24d22819ea7b974bdbacc4f09cb9604"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_WoolHood_Up.fbx",
+          "sha256": "3dd1934a17545197ab81c0f8ceb21843af3fa37351a73dbfb75ea168d9c187e0"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_WoolHood_UpBef.fbx",
+          "sha256": "0557a82aa04214cb8fdb2ef7fbe62fcdb6807cbb5376faf5df339948fa0bc1b9"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_WoolPants.fbx",
+          "sha256": "cfa58a34b4acc2e388439035bdec302124a438c675ba1556f416361be80a0e2f"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/M_WoolSkirt.fbx",
+          "sha256": "a5a6233e3266dcaca6da52ebb4c492b4ca7978af346628830c331f0194c75f16"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/PointedHeaterShield.fbx",
+          "sha256": "a37f73cd30ff79113e89e014a795543e842073870511dee95a52c09f4d5a8b67"
+        },
+        {
+          "path": "common/media/models_X/Skinned/Clothes/RoundShield.fbx",
+          "sha256": "20c71bc08380bfa4ff24f8e2ec62b547f6ca42563b5dc5bcbbfd4204beeb4621"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ArmArmor_Ground.fbx",
+          "sha256": "fdd1234847d15c76398b5e1e1be9c2bb7d144dd974c0893c1105e7cd55bf9d13"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ArmetHelm_Ground.fbx",
+          "sha256": "b02e4cdd96eb4f59912a2440bea1b58785dd25203ead80e2bbbd26608ad38031"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ArmingSwordSheath_Ground.fbx",
+          "sha256": "47bc48ba1358f8d69a4ae8abaa6c430cfb154c2fbdd10eb0267e879f933c4e56"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/BarbuteHelmVisor_Ground.fbx",
+          "sha256": "0d0c69ea33959379b3cca224ce731649d5e7e122292af87ff03430e4826470bb"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/BarbuteHelm_Ground.fbx",
+          "sha256": "7987490dbfd314dda42e92f1e6019da53437c45f37c7b7427442ca17aa52a669"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/BascinetHelmEmpty_Ground.fbx",
+          "sha256": "7ff2d21aeb1a5998280bf7cee82d8a8382e8b3ea3e59af3200d91ced71863a6b"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/BascinetHelmHound_Ground.fbx",
+          "sha256": "c3afda04a02036809b0c3b997997c5f84eae54be63712f6d0da75643c825bd2f"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/BascinetHelmVisored_Ground.fbx",
+          "sha256": "96e3bbb671a042c078528967f1eb30f85544446b1b4218a6bb90095fc3359f2d"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/BastardSwordSheath_Ground.fbx",
+          "sha256": "70b8419a12f4419bdcc1e03bc085d5245385a54b876a826b6fbd754efb80fef2"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/Cape_Ground.fbx",
+          "sha256": "038d9f71417edeba5807e1b3fd111c587f8cd1f6bcfbbcbee06946c060846d50"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ChainmailFull_Ground.fbx",
+          "sha256": "54d1e42ccabdcb838d052f143e1aa08a6550fb7669a93a02d640cfa70b285307"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ChainmailGorget_Ground.fbx",
+          "sha256": "c28c1319eb86d572819e7bebb02c088eb12a1215a86d640cd886fb9de108b75f"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ChainmailSleveless_Ground.fbx",
+          "sha256": "2e267c3989bfc97149da75007674bdc598de708115f3d121daedb216850c3471"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/Cuirass1_Ground.fbx",
+          "sha256": "d066faaff73d49cff759390d94409f6b9c2b98dc9493cae406eda394dabd2f77"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/Cuirass2_Ground.fbx",
+          "sha256": "db0c5db38473e6946ae4188b95b4c65ffcc931aaa28a11c09cc8e8ec66b4da57"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/Cuirass3_Ground.fbx",
+          "sha256": "09f1785968e7b34523556c09108656d95f14eede2a810415716a00f70ea73a0d"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/DaggerSheath_Ground.fbx",
+          "sha256": "22949f07380ea447c09ba15b14de4f4ebd6612634c7e3bee939b6c0943a0652f"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/FlatHelm_Ground.fbx",
+          "sha256": "25462ea55ccb4eeb533c4a51a0177afe4b81df3637cfc712b3ccd3d6e7c79d24"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/FurCape_Ground.fbx",
+          "sha256": "3cfad4a56db754b387979e89cabf9b95759c4be84655864a47843a01db2c44d7"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/KettleHelm_Ground.fbx",
+          "sha256": "413d9a749bd2e23415e1c8b67449ba5845acf29ddbf0a9bb814a7ae8e28ef723"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/KiteShield_Ground.fbx",
+          "sha256": "3a5b21b42ca1b9c022b363084d2702c420d16170bfcf75b454bdefe402842901"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/LeatherBoots_Ground.fbx",
+          "sha256": "996e78d3736a74c7e4744348036666288e5b42ff50ba8496798d316de9589f10"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/LongSwordSheath_Ground.fbx",
+          "sha256": "9ae55f09a508ef49845ca7c5bbc23e9ac9ab64c9b21e26ad7a36c22a2b3dcfdf"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/MZCuisse_Ground.fbx",
+          "sha256": "64ddd7ac5301748839610f09e88f6e44399041f678b094fdcd2ce3e7f1c82869"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/MZGreave_Ground.fbx",
+          "sha256": "09faf07f5225308da126e59cfab15f700269f08293e24ae34ecb33ee6e5af992"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/MZKnee_Ground.fbx",
+          "sha256": "66dcd787494b265dbea8c448624ad07f9a9bc27269cb9f7c4f4a617b48cc2f05"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/MZLeatherVambrace_Ground.fbx",
+          "sha256": "f93bccf67d2a3a1cb6f87fad0f4c9aaed264345f935d5348723436af69f00632"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/MZTop_Ground.fbx",
+          "sha256": "0bb54e368561a0b9bf989fe138ac5c7e481331ee49af52557fd64200b244d79b"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/MZVambrace_Ground.fbx",
+          "sha256": "4298b46b470dba81c44fe03773026c6f9d2454642bb228f11b66b9dfeef97774"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/MZWoolSkirt_Ground.fbx",
+          "sha256": "e8974f1cb05e414b0f9861e43069a93828b63afb95a1d6f93f0c5c8e04e4bac4"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/MetalGlove_Ground.fbx",
+          "sha256": "96b38d33e401f826c6dfea4a54e35dfe38a3f8c1c1a24058a962aa8f0d951804"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/PointedHeaterShield_Ground.fbx",
+          "sha256": "f7b6e46876dd46017e4b08cc17f3bb74616c49c73b4d5b772b1d530b5a17071d"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/RoundedArmetHelm_Ground.fbx",
+          "sha256": "0d7f6d42c48ee9be2c5a1fc6cc97a7b402ebe73e1bf32ec7e6fe5c39dd9877f6"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/RoundedShield_Ground.fbx",
+          "sha256": "a53f49af780dccb2007a8e0ab27206c4add235f2dcb2b52cf6f81cc3e2440d28"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/Sabatons_Ground.fbx",
+          "sha256": "639c4f98158e723b291ddc3fd04d055d95ceb95c5ac4509d240b9e8b758a4fb5"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/SalletHelm_Ground.fbx",
+          "sha256": "c20093092f27e6e016d29012f7d6253a318aa975fa37cf07b7adaa6fd08b4fda"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ShoulderArmor1_Ground.fbx",
+          "sha256": "409c5622f97a7d21c1e1bc4755c555cc5fe6d1cc46e1804af90c66ea36f71add"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ShoulderArmor2_Ground.fbx",
+          "sha256": "7492bc6c3e9fce602596f823c4d9eef33629189c3043f6546bb935c5f490ba9e"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ShoulderArmor3_Ground.fbx",
+          "sha256": "2b78465d0446cb08c9526c9e292ba5b3e6b5bf7fb7dab43481bc38d045a9922c"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/ShoulderArmor4_Ground.fbx",
+          "sha256": "e58014f86fad4e7d818f1f3ed6ac586bbfa94ed8f91abc7ecfe6b98fc1522b4f"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/Tabard1_Ground.fbx",
+          "sha256": "5c3bef4743622e40213cdbefae34a9d265e36ed6b08c2951b307e4324045e1ee"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/Tabard2_Ground.fbx",
+          "sha256": "58770a807a7de6ad703cce7dc6283c203363272dc9ae1b09abf9ee5534aae67b"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/Tabard3_Ground.fbx",
+          "sha256": "5f25c936d13bf91899f18617d37132bab96287534ef2cf2285f0b7b7f3abb215"
+        },
+        {
+          "path": "common/media/models_X/Static/Clothes/Tabard4_Ground.fbx",
+          "sha256": "afe2e0728ae5989fdb5b79bfbef54c98792a348518cbdd3fcc3afcc84e028a7b"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword1.fbx",
+          "sha256": "72081e772f901e0ad67df6b41887dc3218f3abb0b55e3dcb3faab61f3564d03c"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword1HalfBroken.fbx",
+          "sha256": "2adef4d205e883cfb199d8fdb4871d83c8710a5c160834fb9ab800811b7364ef"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword1Handle.fbx",
+          "sha256": "ddb3250e95c81a79c75a4021b5774c66b03b8dc1cd3683469b60ae18c2d83d32"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword2.fbx",
+          "sha256": "0253f359e028023d54ac0d7a50e378b03c5093e1f0d8d6a2fe27f9ce14a84670"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword2HalfBroken.fbx",
+          "sha256": "f93af94341acb9933b31968f7f351f6b76b6d2718224501280306032866ab9fb"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword2Handle.fbx",
+          "sha256": "7366cdb878c5adb29a10d51a93dc899dc62ba9f5de6478f6182b3b8ac1065f35"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword3.fbx",
+          "sha256": "62bf95acde789c42057efeb1f58051c611acadbbc001b0bfa048b91e4dca3ad7"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword3HalfBroken.fbx",
+          "sha256": "200801807713fc3f01bfa90e453d3ab29680e1d4a546d5f05023cfbb772e45e3"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword3Handle.fbx",
+          "sha256": "692d193090a9599f52e08fb7c8137ff1fced8cade1cae2f6019de03eace2efec"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword4.fbx",
+          "sha256": "4d4992f4e87d2d9635b42618b015e8a13c091cef1c361361514bed7207209581"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword4HalfBroken.fbx",
+          "sha256": "d4791d25b8d9d3521ad9b9c8b65a7664e462cd4f509d3f0332df0b21262a2303"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSword4Handle.fbx",
+          "sha256": "284b977825ec979e08cdef1e7b633f8a62d16eee37ed635e1960c6766ec296b1"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ArmingSwordBlade.fbx",
+          "sha256": "ea91f57fc0e5d383cf85f4d3cd91f1e716a051986a316d3b1a1a2ea91fd1bb9d"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword1.fbx",
+          "sha256": "8e0a8eed41580b6f57b3c81e7ee3866d7aeb08c554f1045634ca73a4e070c569"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword1HalfBroken.fbx",
+          "sha256": "210b09942feb43c19c38aee9f92defcb0b424b09e791277d245d58bab8c277fc"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword1Handle.fbx",
+          "sha256": "b23613e67be617c030f5b82660f344b7e395c4bf1dc3ed8b411fff85c831a586"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword2.fbx",
+          "sha256": "6246e33174884c45281633a8c46be288d72fe86ab1643b97821accbc9ea94582"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword2HalfBroken.fbx",
+          "sha256": "a8f75a1552d6fc4f3b8cbb17706541affe8502597eb0a01ad9d5ba9c4a3c73c5"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword2Handle.fbx",
+          "sha256": "e6470a19292cdf383573d98284b18a88c14ba821b444f05760aacd8a20a7f9ec"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword3.fbx",
+          "sha256": "c310b65e5a226def77ed35bce48b9a46849b6a81d00a34c98020e608a29ee68b"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword3HalfBroken.fbx",
+          "sha256": "6c9ecaf1cf39aef2bcb566d46276ae0450ea20898fbbf1cdf19c44806dc1b937"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword3Handle.fbx",
+          "sha256": "55646e03255e79cedc13ebc25c97008c46eb48adc269e72a3d51902b94307fa9"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword4.fbx",
+          "sha256": "ba1237accbb1740e61e44b82ac8acb5f9255d33c1d140594482b9e713e2a7238"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword4HalfBroken.fbx",
+          "sha256": "ad022f8e2a58f1c367bce69d1ee35e2526d6523f8f4513f241d7128e39e106dc"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSword4Handle.fbx",
+          "sha256": "6a16d4cb342c1df98b98122415f9489a15a65bfa1ba910c5ac03630c245f8207"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BastardSwordBlade.fbx",
+          "sha256": "f25ee024bd8513a1b138241e9f4388e4677bf4d15ff635c9424ff085ebdd573f"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BattleAxe.fbx",
+          "sha256": "5dbdec52d3468a11272ac5fae688fccacd6cd8f2fa1ecbfbd5b131ff16de248c"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BattleAxeBroken.fbx",
+          "sha256": "50422d1624cc485972d3c047a2604eb88f063d06cdb13dc3202b3bfe9a165f0f"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BattleAxeHandle.fbx",
+          "sha256": "be9b16e0cd856fa1de760c9da2c0e61d926635a3a8e4646ac31c0f42a09a67fb"
+        },
+        {
+          "path": "common/media/models_X/Weapons/BattleAxeHead.fbx",
+          "sha256": "7bdab67158dfb36d691370ecf69d8adf1fff97d518fc68eae2c3faa3069c8f4c"
+        },
+        {
+          "path": "common/media/models_X/Weapons/Dagger1.fbx",
+          "sha256": "23d0f8a672ac43b811d0fc20648dadc4e106e26af45e827bfa5b86b6cc44e9a7"
+        },
+        {
+          "path": "common/media/models_X/Weapons/DaggerBlade.fbx",
+          "sha256": "d268ff82fd5e1b7e0d58c3892050b801b9803e5f4cd3cf6b9ed0e75a4835847c"
+        },
+        {
+          "path": "common/media/models_X/Weapons/DaggerHandle.fbx",
+          "sha256": "1061256a11c3e992cafa9e8b55f93417a774f55e9631ee8bba07d1e894910152"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ExecutionerSword.fbx",
+          "sha256": "916a051d74775d62d7470bcb84178ed6b6fe8311ed726f8f8632fc9358236d36"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ExecutionerSwordBlade.fbx",
+          "sha256": "81e08342b0d3e12af0bd21eeb04ee4fbaf0d76d0ed23d7c0b6a3897ac57dd4e4"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ExecutionerSwordHalfBroken.fbx",
+          "sha256": "d3356a5fc4256475264688afbd0601eed47dd9800ec5c90c4ae90022253088b9"
+        },
+        {
+          "path": "common/media/models_X/Weapons/ExecutionerSwordHandle.fbx",
+          "sha256": "766bb30bb08f18c2ae6e3e7acb8d96aa14a327a577200ea10a3c9cffaef9fdab"
+        },
+        {
+          "path": "common/media/models_X/Weapons/FlangedEveningStarBroken.fbx",
+          "sha256": "b56124b57a8f8a71e90b09e1011655af16b18c2bcff4f67b2721ebf17f075b5d"
+        },
+        {
+          "path": "common/media/models_X/Weapons/FlangedEveningStarHandle.fbx",
+          "sha256": "3fda58cc6d7fecfbc0e92036c8a8ff4598f515fa338995fc0ebc4382cb2b3354"
+        },
+        {
+          "path": "common/media/models_X/Weapons/FlangedEveningStarHead.fbx",
+          "sha256": "e9e44541a47acb007e4f1d433507534a1b2ed9d11d9c10499b87797127aa4132"
+        },
+        {
+          "path": "common/media/models_X/Weapons/FlangedEveningstar.fbx",
+          "sha256": "5405b262cf8e122662bd66d55d7694b615856b46efffc5875509e2c0b6b8641b"
+        },
+        {
+          "path": "common/media/models_X/Weapons/FlangedMorningStar.fbx",
+          "sha256": "2fe7ca3fbcb329028c06d9bd8818d58fe73909ab50c2ff60fd43ca2ac48bced0"
+        },
+        {
+          "path": "common/media/models_X/Weapons/FlangedMorningStarHead.fbx",
+          "sha256": "087adf61aef05d5a81429e50df5403a6d8bcaec4bd918b6c1b8ac92ad0e35dbc"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongHandle.fbx",
+          "sha256": "7acd87b694ffb775b7952c01dc2b3665ffc5a1d64e84b6d5efc685eefb42c6e9"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongHandleMZ.fbx",
+          "sha256": "1dce5dd82182c74812e77a1eeeed3811f3bd8e9f0b64ba13299e6d39c33bb70a"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword1.fbx",
+          "sha256": "f4dcb2b2d9b4c700790264a164609ce1810781dc88a4ab2a180c757eb5894f8a"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword1HalfBroken.fbx",
+          "sha256": "b174a407c66f4eed559fc8db6925e083f2b34e1dff04e96f0088225e34c96f97"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword1Handle.fbx",
+          "sha256": "ba0f3ccc6c463e90fbc7db7596ac1e5664786b01573f6caca0c3553eff8484ab"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword2.fbx",
+          "sha256": "3fde99cb93693e31d25950eadda7a26efcf8746b0d9b7d8228fee01754863182"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword2HalfBroken.fbx",
+          "sha256": "026a6fd3d2cd58e07a537baa5d80239dc486805643b2cd041ee88cb3fd00c4c1"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword2Handle.fbx",
+          "sha256": "deccf360e29f6cf0596ab1e7bf86224f5019bdc3a457a33333bc0585def41e58"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword3.fbx",
+          "sha256": "c2103020cba462b9f79d4ad597b7794adb4bc114cc7a1bdd7caa2f1b6ad373fa"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword3HalfBroken.fbx",
+          "sha256": "5a4bc293318f8c3f8563f398d3b7e6bf09f0ff81b981904fea93a3af5755f443"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword3Handle.fbx",
+          "sha256": "66439a8e0b3b4a6bc0caf8f0e3cf79fb45295d83f51030ef3981f930388cddfd"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword4.fbx",
+          "sha256": "5461de3ef885c5cc2b96b624b44173b2147261c226fe6090cee6d3d18b2e4b41"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword4HalfBroken.fbx",
+          "sha256": "8c142370a9442e8615ad9c83478ee37ca37d1d83119540c6232ab9953fe108ee"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSword4Handle.fbx",
+          "sha256": "b42003e32b479e6ffdda1baa38b096e32a7d585e17a10e3356cfd1baeb02331f"
+        },
+        {
+          "path": "common/media/models_X/Weapons/LongSwordBlade.fbx",
+          "sha256": "b8002dccde6cd3533cc8ebb75f34cc0abbb57e08333affbbcdd866586d0ea255"
+        },
+        {
+          "path": "common/media/models_X/Weapons/MedievalSpear1.fbx",
+          "sha256": "4287463d5db813a99ae42ada7e3be36af6923c9a422642471774f01343221f1d"
+        },
+        {
+          "path": "common/media/models_X/Weapons/MedievalSpear1HalfBroken.fbx",
+          "sha256": "b69051728564b21f2389050e56cb2dac9c444b107234d8ed2ab85bcc7e95fb16"
+        },
+        {
+          "path": "common/media/models_X/Weapons/MedievalSpear1Head.fbx",
+          "sha256": "192ba545fd3b2e909f1713743f6cd7a4a78350c3162ad62a160d0b429673b634"
+        },
+        {
+          "path": "common/media/models_X/Weapons/MesserSword.fbx",
+          "sha256": "74620d74d5dca9b0ec326409270367f97605f10d2a4ac4187ce711c8ccbbfc36"
+        },
+        {
+          "path": "common/media/models_X/Weapons/MesserSwordBlade.fbx",
+          "sha256": "26a95d276eaab0639eaf16129a753f87c580cf6666f83aef27ca8c04ffda2443"
+        },
+        {
+          "path": "common/media/models_X/Weapons/MesserSwordHalfBroken.fbx",
+          "sha256": "2d7a4412dec899a36c34fe84f1484eadbde04c72d6a1cfe3588bc9c619996893"
+        },
+        {
+          "path": "common/media/models_X/Weapons/MesserSwordHandle.fbx",
+          "sha256": "b7baf8f5de68efa542c5bce59e779cb47e1a7b22b04402c3345885f8701ef434"
+        },
+        {
+          "path": "common/media/models_X/Weapons/PoleAxe.fbx",
+          "sha256": "027fbed613e70b008d8e69070fefa79abd42db5edb2e1126054d4bb551a8a735"
+        },
+        {
+          "path": "common/media/models_X/Weapons/PoleAxeHandle.fbx",
+          "sha256": "414ec15b097a7c1ad289364eb31a7fc72fc11348740933d72b74f6c82491537b"
+        },
+        {
+          "path": "common/media/models_X/Weapons/PoleAxeHead.fbx",
+          "sha256": "1534a9280bd73ecd9e063c8304207264d42d55fbade1f5641ba70b23e317433b"
+        },
+        {
+          "path": "common/media/models_X/Weapons/PoleAxe_Broken.fbx",
+          "sha256": "054ce1eddfef8f66f451189823f12acc847992518d15c0ffa30ccd4edab75c1c"
+        },
+        {
+          "path": "common/media/models_X/Weapons/Warhammer1.fbx",
+          "sha256": "39f8e486cd6bc486159f5e7d7f060637cf399704b7f3646b64f0b582551a5c90"
+        },
+        {
+          "path": "common/media/models_X/Weapons/WarhammerHandle.fbx",
+          "sha256": "48c88045de56cee36d6b5088b00c709ec1cef72c2690cdbd804e58ac2d0aef74"
+        },
+        {
+          "path": "common/media/models_X/Weapons/WarhammerHead.fbx",
+          "sha256": "c4cedc304f30c83310001b1bb0b800b386fe7350e56f73a69effda5e9efc418c"
+        },
+        {
+          "path": "common/media/registries.lua",
+          "sha256": "192c9831e737f0cfa26409187978705c4a74c26eb1f7198b5a2ac5b9acf25471"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/ArmArmor.png",
+          "sha256": "f9cf64977c6005fc636e145028ebf1456654db7921b256e5f34fdfb57e893efd"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/ArmArmor2.png",
+          "sha256": "3b4f6e10a61f2198187a0abc256c00eaeea20e0f601cc34629b37e396719add9"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/ArmetHelm.png",
+          "sha256": "1003b023d7efd0efce5a6aacab3702cc05ff774388f30d53432343e20501b447"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/BarbuteHelm.png",
+          "sha256": "7430067b43a385d09c349085e05c1e7c31014109af037f64c2d0b7f32dd7f47b"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/BascinedHelm.png",
+          "sha256": "56c0bc15ff32e126b1fd5525c378771516faad900741d6ae7cea48a8a0d6492e"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Brigandine.png",
+          "sha256": "0968bcc4b4a29d384766d995acc8423ac89c5649c392fcad8753cb44169d15a3"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Chainmail.png",
+          "sha256": "93aa03e629f6e72790bce85d52afc2b09a5743e5963d0280b4c85cd53e5be977"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/ChainmailCoat.png",
+          "sha256": "960074d0f8666afd838e8935b468aaca74ed682e65961a7db3d93c8158756f8a"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/ChainmailGorget.png",
+          "sha256": "64d47d71726d1efa282df8258ee8059198dcd457c81aab91be76df6870906698"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/ChainmailSleveless.png",
+          "sha256": "4d3c7f236ab1996b5232efde876b7b14db0d6e34b40b1b5fa046997104bb3223"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/CoatOfPlatesMZ.png",
+          "sha256": "74c1bd30e7936674ae7026017fef876fdd86e91036df722e27b0caac728fd7a1"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/FlatHelm.png",
+          "sha256": "11657f006ee36a6db98fd67288fb7f6ebb57c3302861d0a00110e808e1c07b8b"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Hauberk.png",
+          "sha256": "f2f02666eb7b45965598f81f99976706520d3d1ca7a79b9164bbb005f2ee18ee"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/KettleHelm.png",
+          "sha256": "2cea0dbb68e4b11f90e50a1d59abb1d24687a012fb20d322142963c363e30997"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/KiteShield.png",
+          "sha256": "dcf6f3f8537481b508d816d91cf133a4654add87b8dd24b34c05ae86a37d61a5"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/LeatherGloves1.png",
+          "sha256": "95748a077dd45920a4af76f5f63bc304ed7c640b0eaaac4b73c043a5eac93f03"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/LeatherGloves2.png",
+          "sha256": "fb1abf876a993c53f79f4b9e57845ca0373610a165bb609ae0025f5da5d0ff6a"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/LeatherJerkin.png",
+          "sha256": "de3e9dcbdd10d2aac838261b14dc4977258826b807c13bd3905563f985177935"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/LeatherShoes1.png",
+          "sha256": "0e516394af67035420dc24d9c0b1eb00fc9254351e80b255d13e78de16b8b6a6"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/LeatherShoes2.png",
+          "sha256": "927b2b44764af597fc4604ef36e82b9add8c30c55239f4c1c63b9160f6ba354b"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/LeatherShoes3.png",
+          "sha256": "3c4eb1cb478258a227251f9d2ff4863401ef8cd1173f91c902975a422aa1f493"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/LeatherVambrace.png",
+          "sha256": "e8b103708e4e2715d07c8712cd1f980b66be6838624315646b8a1b3fbe21dee2"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/MZCape.png",
+          "sha256": "17e44841a1cf43014726f9a9fc6fad5fbc2b717c79288dc044d52df47594c8aa"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/MetalCuirass.png",
+          "sha256": "e9202c82a35fa4f653dfbed0706b4837ac576bd7dcf2c2c98d31e8880e0b8ab2"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/MetalCuirassbEF.png",
+          "sha256": "612b9730e68310ede7160ffe0b8953eb5833e4e6d6b83a5c3e5dc3b27963bad7"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/MetalGlove.png",
+          "sha256": "dee634a9724a537fa896abdc1196d69b3ed188b50336f30d7b621306d2f7c927"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/MetalLowerLegArmor.png",
+          "sha256": "9e0553cebd4920b99098a675b0cf16d530a266c5d1deb61ebee0cea11b8ebc51"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/MetalSabatons.png",
+          "sha256": "2f43ce37f134c7e6fc078843f9bf49c93668968aad0d0a79122089d3a981399f"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/MetalUpperLegArmor.png",
+          "sha256": "0611161989e0e3960bb422c7626e156af65ef3510c5e8fda361cf2a293093afb"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/PointedHeaterShield.png",
+          "sha256": "5fa90e2c6e1c7133968a05dee5149283b5b587bcf47113b8e3231933033b29eb"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/RoundShield.png",
+          "sha256": "e4b5c6bf88f78083590f42e99cee75eae3318821f0e8332694b0bfaa3e0f3f42"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/RoundedArmetHelm.png",
+          "sha256": "0d502484fcf6ad76a1d9bb56c27fc301d012d855e8d64fc11ff29ff848bf000f"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/SalletHelm.png",
+          "sha256": "cbf9e6d64864eb19232e04b1c4b8d625e61e60965c122938b4c7e396795976a2"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/ShoulderArmor.png",
+          "sha256": "b2311cb7a55e0b6c47fcc3c7e023748e631e0fbf77be87b58dcecc53a24a9e8b"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/ShoulderArmorbEF.png",
+          "sha256": "13724a7f8f2a21d23b7a40a1489f2d979f8ac6c6dd0a682b880f53d79adfbdcf"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/SwordBelt.png",
+          "sha256": "5daf27d0c5c0c3ddcbbd91e8157d4bb2ed3bc3b06d03f583b62bad3df7c8ab74"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard1.png",
+          "sha256": "ba6d6da9853da1fea80541da1a834858e4c49272fea8597dfdf8f0f702200956"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard2.png",
+          "sha256": "d9b0486e2da939e77dcdc1d25238ed331ff8271c4588f9d80e78711ab6cb62c0"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard2v1.png",
+          "sha256": "967c060c7c0b03316b2409754b3fde264a47455d0cc564f80288b3f53d6030c8"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard2v2.png",
+          "sha256": "46a786fbfa8888a4abd41e31d702c3182de9d607cc1585a090d2998bed155621"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard2v3.png",
+          "sha256": "9a03c70c9f0c04d6c7487d527fe0698817b8b4581b01a44e5e99872e660c2f3e"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard2v4.png",
+          "sha256": "05dd7b480dd3c3bfe1af3553804cf71217f7a58b47ced14501c9da5a9358ffea"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard2v5.png",
+          "sha256": "774fcd490c5a59e4b029989369a58d5c09068d7a8747c86d0b4403a611f8e14c"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard2v6.png",
+          "sha256": "8327aed6dbf3d56d1563201fda39df15d5508aeeb6fe9f744f4b830b951b4abf"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard2v7.png",
+          "sha256": "cd829b567922d4ddeb35c2dc84cb70b8f9a15751c84d93744229be346c5e2e15"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard2v8.png",
+          "sha256": "76bfced530bc8dfdf1c0160e75300dee51c730fd46649f0f465b64d66816b926"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard3.png",
+          "sha256": "534c5a7d24a83b02af232f32e180ef345a80a82f2da26417b1093d51155bfadd"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard3v1.png",
+          "sha256": "678fe3c2d0ba5863d1d45cd104798fa1d8bcfcd2d7b203e861100bb89eb37992"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard3v2.png",
+          "sha256": "879218d9ed049d92bc549a07fbff91bde0dace58a6b63e5610bbedb80c6c44ee"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard3v3.png",
+          "sha256": "40299b952dcc0d4d61439118a52076ff85d7a0d76f7864ee69dddeb95d5b1ded"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard3v4.png",
+          "sha256": "4b6a20c5fd31bc03c73ffda7d717d5fec09a0568766873dcb893b52ec83f247d"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard3v5.png",
+          "sha256": "51abb6a456b00e196dfe1fd9f12f3de34221084619450c5167b2e50f0602cb36"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard3v6.png",
+          "sha256": "105ed9a6436bbfa718fb75d76ba903a7cdb6531629227253c2275d9a511180c4"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard3v7.png",
+          "sha256": "bae70f3b423f7d3b205226c5f386e295577dc8c09559141ed09d7aa72550c425"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard3v8.png",
+          "sha256": "ae6ddd11e910eaed6402c9a64888f25d5b6138b08d21286ca75c69984a10d6d7"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard4.png",
+          "sha256": "e22551434c5712a97f78de7ace4cf316831572d20d2a40aa112a0ea073ff9d34"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard4v1.png",
+          "sha256": "db2b29274e65c4072777ebec69bc9451ab732a7dccc8b8570c33073f5e4e88e1"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard4v2.png",
+          "sha256": "251ff1fe8614205cf63e396c261675197c70b3a95849c8b8583ea14df0697c1e"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard4v3.png",
+          "sha256": "728f631a90454098443b9b1bf50e913f5f87afff1e98971fe2aaa85b9efed2b3"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard4v4.png",
+          "sha256": "a2cbed0f87c4c4f75fd682f81f20c0819bd4e62d3b03b126b1459866d8ed53e1"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard4v5.png",
+          "sha256": "7a016e485e28227727ee522761eeed077076db393cf95422a3986924745d5e17"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard4v6.png",
+          "sha256": "2a20447a9861a15e04023fc28391bd9d53bc4e3b1ff595716069278cc6b58276"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard4v7.png",
+          "sha256": "c3b2d84c341c8565aff596e79f4bf43c46aaa919a0b4b2acb786415e11906839"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard4v8.png",
+          "sha256": "3cdea5feebb4e924805e607fef8972bc880bf355377391152338f33032d4c85c"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard5.png",
+          "sha256": "9f9da08717eb59a497823d933eb325bb5f4355204b6c96b746c6c3da1dcebcfc"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard6.png",
+          "sha256": "5b8fa30a9fb15eff5721e1156af4aa2f95878920d4f5ed118139839df02facf6"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard7.png",
+          "sha256": "8e416d26eb0c16ecfb54ce08852947dda0498173ff70d692e76458e85545cc19"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/Tabard8.png",
+          "sha256": "c5254f6cc98931bc68e7a51af626ab3593ae1331aa4a450bddcd2cbeea08502b"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolHood.png",
+          "sha256": "14bd6c878f62ec8b84461b3a580ad417a1f7c80c0b7b07ebd9b8623eb5d769cb"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolPants1.png",
+          "sha256": "a1b98dcade7c3720386e7ef574916bd513f7b1a4b32c9066c3d30881a44b1985"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolPants2.png",
+          "sha256": "295b34cdf4be31a79dadf1163afa25d6d80004ff216c6c9ddbaddecd68e3349d"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolPants3.png",
+          "sha256": "77680385224643465adcf86219933b8ffdf0e7a5fb02334288dd1ec34167f16a"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolPants4.png",
+          "sha256": "8bbd8b55f012585d79fad84dcd457b88106ac72df6223d702ad207efb9b2fc4c"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolPants5.png",
+          "sha256": "e59807e955f3fd4d3183ad31262c954d172f2a3d1e2b083e03e1d8e89ff25285"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolPants6.png",
+          "sha256": "68c62bf998fb8f655736a4e3bcee50c13ce358f1729423f1918ec748b67ecc91"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolPants7.png",
+          "sha256": "419b5217e8a9e4a3d2b378b5db587550b8b54f3eed0b5a6b8141250871d924a9"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolPants8.png",
+          "sha256": "9f71553940e9f2f7345098cfeda6281f01240e738a1fb6d2bbd09d458cbdefbb"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt1Color1.png",
+          "sha256": "f66f402924c74cc8291c7fce04ce5b7b47f22f0b2cc067f1537a4cff2c2a2a7a"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt1Color2.png",
+          "sha256": "bf9ca89deda5cdf93ddd154d43373ecf355e34ac92762ac93447e1ba7830b1cc"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt1Color3.png",
+          "sha256": "5c899411da81a212d0773ebc8217c0ed31eeac7c32795a36d36e9b8b4130abc2"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt1Color4.png",
+          "sha256": "eb50d1f67cded6195d0b4737b07f0e16fd485dcc2d82afb77fcc9b6a493a9b63"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt1Color5.png",
+          "sha256": "0a6b5ceb20de848d04bcaeddc167cd57bb0aee091ed080823431ab2867704626"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt1Color6.png",
+          "sha256": "96739d3a60a5a3cded773f5a578ddf71558aafd6316ca41e370edc9b37182cdf"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt1Color7.png",
+          "sha256": "d12659568f001aae8843341083eb644f5697642c1f7c4be4996651cde109fa74"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt1Color8.png",
+          "sha256": "80442150120f7a40c3c468ca06d87d364af6ccce269085297107cb6b0d219592"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt2Color1.png",
+          "sha256": "988aaba4f35a14e53400d09a27f908ac8f6c94ae568779f37a7c8f7b93a6591c"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt2Color2.png",
+          "sha256": "19257f2ed35c6fadbbee49c48846a96d0b7262c1f4e1983485e47fcd042546af"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt2Color3.png",
+          "sha256": "f21d3744508f848e6fc2b06c561e1383e0581ff3de82c7e4874e6e6a30a1c94d"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt2Color4.png",
+          "sha256": "031c9fa8aad2edda494a9167cee694ef4453c368338b4388d7a3648d679b9cab"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt2Color5.png",
+          "sha256": "2e1fbd18c54da42435e13d9b028220995aab7a83759cde82b1bf63f80be8b4cd"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt2Color6.png",
+          "sha256": "23c464a525147b599c0b1fb26d8d5dd048776d56283c2edc61db547a6e14d5ac"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt2Color7.png",
+          "sha256": "1b36ce03030afbad5515850e3e490b6652c2c10f60db5f36540846109ef0b964"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt2Color8.png",
+          "sha256": "4361b4839a3d80899446bc05b12fc997d2f3e8e8847b9803d56b07352cbe7a84"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt3Color1.png",
+          "sha256": "b883bac1c4c5ff1d744a30578f57e9ffa2647981d01a9381c98e0b4330a5e899"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt3Color2.png",
+          "sha256": "611612e6a9df19b3a85a864273b8b65cb7dcf33553d6b1be8b79db13ec2fea39"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt3Color3.png",
+          "sha256": "90b66ce9c6ddc5874be635ece1706f6cdd36fa1f1598d000e386147e25651f84"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt3Color4.png",
+          "sha256": "f69850a9628ca383c9dd5eede79cae897b62291ad82d5006a64360d4c581790b"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt3Color5.png",
+          "sha256": "ab9e26d04e8253c5c8fa7a921ebfc71c1359f1e427332b8c157d42f901501e8f"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt3Color6.png",
+          "sha256": "b58c782c0516a12231d2439bc7304960fb0de6a12058f2c29b2ce01f0034bf93"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt3Color7.png",
+          "sha256": "41dd7249b7abc116d48f9333798f5f3daa5835fe1a0745a566a75a4d12b41fbe"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolShirt3Color8.png",
+          "sha256": "b9d078eef2f83aa6a975c4b95b7aab6e25f6cf8a03bec7b79943537e1a573113"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolSkirt1.png",
+          "sha256": "461cae7535421c69b1e0a72dc8856b3a5612d1a35d1fd8cf7ffd0942f70a291f"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolSkirt2.png",
+          "sha256": "ebd5705f51a1a78a18c95846a4e62a80399d90e7067cc19bee67c1be3bc50fa9"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolSkirt3.png",
+          "sha256": "10aa8ca4cedb69b122e90eb804912f9f62eb210f2786d313c12d3cda7f8f9d0f"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolSkirt4.png",
+          "sha256": "3960c6bc4ff5d469a3765c582bc6d6d3a327b288cc45db21a51394f800a0aac9"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolSkirt5.png",
+          "sha256": "0a1c37226a74b1adff17121490017402f5b1ef10d5dd9cd64f43cfa3c173b6cd"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolSkirt6.png",
+          "sha256": "83b56c0255df90e540fc1a9383b5f4fb243acda9253b0db2fa63163332de892f"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolSkirt7.png",
+          "sha256": "f41c0b5336782117cd4cdf7e641ee30897aa33caf6e0d83dbb5e65c3f9c5eea5"
+        },
+        {
+          "path": "common/media/textures/Clothes/MedievalZ/WoolSkirt8.png",
+          "sha256": "8c4649471d8cd210dab9db45d6990ea102ff2a3ccb2fee0cf2b184310511e45a"
+        },
+        {
+          "path": "common/media/textures/Item_ArmetHelm.png",
+          "sha256": "0a88b1b39f902af0f7b3ab83d0871f42ec9012e4706bc42cb9db33aa85856676"
+        },
+        {
+          "path": "common/media/textures/Item_BarbuteHelmEmpty.png",
+          "sha256": "a610f3256fbd99f69d4475fea12df70f136403009456f8c0a37f7860ca45dd15"
+        },
+        {
+          "path": "common/media/textures/Item_BarbuteHelmVisor.png",
+          "sha256": "926f6fcf4c52b1fde9dec2d2124409e98918adc7cd19055a9119b712fe1f1354"
+        },
+        {
+          "path": "common/media/textures/Item_BascinetHelmEmpty.png",
+          "sha256": "92807a04288fc6ec385dfed675a97f0b8f428a27ba80ecb23c8b201a51d82f2b"
+        },
+        {
+          "path": "common/media/textures/Item_BascinetVisorHelm.png",
+          "sha256": "51822c5d24216865b70d22a8d530699327036de0ebaec5da80f04636a54bb89e"
+        },
+        {
+          "path": "common/media/textures/Item_BattleAxe.png",
+          "sha256": "b2861c9d60fe9311b44f2b24d3a1a9c0418f995523d845ec8ad618886f2ae2d4"
+        },
+        {
+          "path": "common/media/textures/Item_BattleAxeHead.png",
+          "sha256": "8f72db2ef9dc809111ea29d37cb995d10bc18bcc9a15c2737751b0c19e799a1e"
+        },
+        {
+          "path": "common/media/textures/Item_Breastplate.png",
+          "sha256": "4e6c5ea841c3aa999a68c609df4e9f4caef500891579385fbe988eb36460423c"
+        },
+        {
+          "path": "common/media/textures/Item_ChainmailCoat.png",
+          "sha256": "ab4931d37fbb8b4670ef372490cc4e5ec4c031b956beb5d899415d657d8ff359"
+        },
+        {
+          "path": "common/media/textures/Item_ChainmailFull.png",
+          "sha256": "3a0e5cdf822c4bedb9651a9e71873ca2bed8e88d11729707cefef8e259fe4720"
+        },
+        {
+          "path": "common/media/textures/Item_ChainmailGorget.png",
+          "sha256": "9b0825177f0222402cf16eb13f197f40d55339091d52c3ac67ef28452716d7a6"
+        },
+        {
+          "path": "common/media/textures/Item_ChainmailSleveless.png",
+          "sha256": "9cce2bda6a63deea481e95ddbdad6de46b284086c1e2df6aead516552312e9ab"
+        },
+        {
+          "path": "common/media/textures/Item_DaggerHandle.png",
+          "sha256": "b0049c5257e874166b4c146024ba0bd8d2ff28065bf5893ead17f11111e36c99"
+        },
+        {
+          "path": "common/media/textures/Item_FlangedEveningStar.png",
+          "sha256": "48fa91f74e86c00448092ba2cbb310c30fddbbe244721f41ab4be84770782f9b"
+        },
+        {
+          "path": "common/media/textures/Item_FlangedEveningStarHead.png",
+          "sha256": "1130b920d74b254708bf5817fa9a704876f2303b9079aabc71fbf86434d00f13"
+        },
+        {
+          "path": "common/media/textures/Item_FlangedMorningStar.png",
+          "sha256": "1c9190e11e5fa7f6cfe014af94887929f7c22998cdb2c128e86c2dd7b4f3b7b2"
+        },
+        {
+          "path": "common/media/textures/Item_FlangedMorningStarHead.png",
+          "sha256": "925be6a488e570e91ca93504b4d14b718445b79b54f05aa715a5273481ba404a"
+        },
+        {
+          "path": "common/media/textures/Item_FlatHelm.png",
+          "sha256": "e291f9a097c0d887e25895eecd5126b62e476ae8fb266277b56d9ba50d262da9"
+        },
+        {
+          "path": "common/media/textures/Item_Hauberk.png",
+          "sha256": "a0288c3bfbb821dcdbfe066ee93ed392a7de519b4da33d120e7942f9851a1bf7"
+        },
+        {
+          "path": "common/media/textures/Item_HeavyCuirass.png",
+          "sha256": "49a0014817670c61e6560d28ac8a9c3e810f0184db59a1d442865b0c6147bdf9"
+        },
+        {
+          "path": "common/media/textures/Item_HoundSkullHelmet.png",
+          "sha256": "166617a08c141a7c027171adce646974fe5ef298192dd432924cd783afbb2ecb"
+        },
+        {
+          "path": "common/media/textures/Item_KettleHelm.png",
+          "sha256": "c2138c39d612dacdddee373248f972d57189ffddb3fa1aa5f0823de8feac578b"
+        },
+        {
+          "path": "common/media/textures/Item_KiteShield.png",
+          "sha256": "989960b262becc1aad48b772036310a6d4177d195aa9a684a812f5b678b83f80"
+        },
+        {
+          "path": "common/media/textures/Item_MZBrigandine.png",
+          "sha256": "d583ae0b9e5a1e73f6fbb55b0b26a3b1e69109f979d722fff91332b44aa2cfcd"
+        },
+        {
+          "path": "common/media/textures/Item_MZCloak.png",
+          "sha256": "e3ef2f9c4224c98ba674e88a53e9dd76e5f555aa0e0ba555faeb3814fe532ca7"
+        },
+        {
+          "path": "common/media/textures/Item_MZCoatOfPlates.png",
+          "sha256": "106e526b6d499699233fda961cfccc83c197e56d66eaef0842e0c560573fc37e"
+        },
+        {
+          "path": "common/media/textures/Item_MZCuisse.png",
+          "sha256": "ed4b39229866991b27107491bbe82903797c4ac761d65536ffd20115102016cb"
+        },
+        {
+          "path": "common/media/textures/Item_MZDagger.png",
+          "sha256": "cdb57374da4c090adcf722ae06e4a11a831f0b44ec7e22cc42700f37efe20615"
+        },
+        {
+          "path": "common/media/textures/Item_MZExecutionerSword.png",
+          "sha256": "78846565f6a3ccaed60c2f861945a6f436ef7b027db04216f9423a3c4e16c2d2"
+        },
+        {
+          "path": "common/media/textures/Item_MZExecutionerSwordBlade.png",
+          "sha256": "c89dd4315f56c0ddcbe3ae9a89889f8adeb926a2c99be27d6dad20c49b9dba3f"
+        },
+        {
+          "path": "common/media/textures/Item_MZExecutionerSwordHalfBroken.png",
+          "sha256": "f99185b6ce23cb5f38b29eec88a99065ffb9e74d41afdd5242fbb54076790e81"
+        },
+        {
+          "path": "common/media/textures/Item_MZGreave.png",
+          "sha256": "c1d2d6148a9f86b1255103204fff0b0ad0761f6c04d7e63577d0019345d58cc7"
+        },
+        {
+          "path": "common/media/textures/Item_MZHeavySpear.png",
+          "sha256": "c48df4d4a12f39a56be38b23b984289bbb16b167f39511b3db39de110c262647"
+        },
+        {
+          "path": "common/media/textures/Item_MZKnee.png",
+          "sha256": "105150b9fd80e6cbd93f78d5152e103c23df954ddb73cf8ce1cebbfa41eb1ff3"
+        },
+        {
+          "path": "common/media/textures/Item_MZLeatherJerkin.png",
+          "sha256": "f9303f4a87270182b96225b8ccd39ad3e21e93bede52e8ad0c68db29b5b1a414"
+        },
+        {
+          "path": "common/media/textures/Item_MZLeatherShoes.png",
+          "sha256": "23ba73262ba4ee5b69165954f8db1b04b086b9f8947290e06dd40c5cd2728869"
+        },
+        {
+          "path": "common/media/textures/Item_MZLeatherVambrace.png",
+          "sha256": "993dcd28caddec924e94b8b4c9f82f822d08b2e6a7f9b7d0b4e0a3de9c007550"
+        },
+        {
+          "path": "common/media/textures/Item_MZMesserSword.png",
+          "sha256": "a37cc2d4d609f8d3592a6926783b991bb5482f8d71d0ad17a9f93d29c76ba349"
+        },
+        {
+          "path": "common/media/textures/Item_MZMesserSwordBlade.png",
+          "sha256": "21fe5e6cd83e00ef074f13ad3cc80114c6b63e022d7bcdf9c01587c5e80749c5"
+        },
+        {
+          "path": "common/media/textures/Item_MZMesserSwordHalfBroken.png",
+          "sha256": "6f2ebe3448f9ec7703b7b4546fcb96a8a5fd356057fe4735fb426e0862fc6da3"
+        },
+        {
+          "path": "common/media/textures/Item_MZMetalGlove.png",
+          "sha256": "0aef4d8e6ef3202b4ac47a6057685a1d13c00dcf91cbefc338c82f335bb61c82"
+        },
+        {
+          "path": "common/media/textures/Item_MZMetalVambrace.png",
+          "sha256": "35963dd4571debf81f49dda9541714fedadda6a686598651227720185e12d1e5"
+        },
+        {
+          "path": "common/media/textures/Item_MZPoleAxe.png",
+          "sha256": "17e63ddc4fb8d19c435ea5d3993e4bdd6daba81da05dd7cd2e262ddacdb9caaf"
+        },
+        {
+          "path": "common/media/textures/Item_MZSheath.png",
+          "sha256": "4d616817545698a43e243a76960199f340192ff47bd05a9cbc83f599c5ec6465"
+        },
+        {
+          "path": "common/media/textures/Item_MZSword.png",
+          "sha256": "3a0981b209a08876d9315f0c3ab006ec08e07cbd70f63bf6213b1a3c1b3e6e1c"
+        },
+        {
+          "path": "common/media/textures/Item_MZSwordBlade.png",
+          "sha256": "d5f64497155c684a880307965c7c08ef9a26299c0e54a22ccb88300c52825aae"
+        },
+        {
+          "path": "common/media/textures/Item_MZSwordHandle.png",
+          "sha256": "ac7668cdd08daea39c116e09bc0ed6709d11ef53842ee5687f08df22c8e9ffe7"
+        },
+        {
+          "path": "common/media/textures/Item_MZWarhammer.png",
+          "sha256": "951818c243690ffac34650259919af196256261ebc1d16149a619b0c087b3e62"
+        },
+        {
+          "path": "common/media/textures/Item_MZWarhammerHandle.png",
+          "sha256": "04d6bb3515cfae581e8dca456ddf486de10494dd9ffc6840bcaed0a3d438044a"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolHalfSleeve1.png",
+          "sha256": "63766c164987596dcacbd6ce7acd2a24e7aee64add5afe6c41a833c131fa2426"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolHalfSleeve2.png",
+          "sha256": "037e7a20990cc4f3589207ef68ad04ef7808ce461a1de6bf6cff37060901c965"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolHalfSleeve3.png",
+          "sha256": "89e389106495e9a7d01596f78ece04e8495b441fa5d05e149731af4bd344f15d"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolHalfSleeve4.png",
+          "sha256": "9a2d9502deaa04053d98f20d2e9a19d7b227be6682dd71a51b705010acd96b30"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolHalfSleeve5.png",
+          "sha256": "918f77f96ba4522e8b27e14cce425f0fce36ec7533f8190b51f6ad8d8e7796c5"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolHalfSleeve6.png",
+          "sha256": "6c489f853901fdb3bc8bab9fbfde704902eac330d74be6d21b2d99545a9f00f6"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolHalfSleeve7.png",
+          "sha256": "bee6d638d9d4c61bcc42224f09135ce66a29fe1dcc39dbea41cafa5c590e81ba"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolHalfSleeve8.png",
+          "sha256": "4f80e65e341830f79c3dddf49a62826a512e3aa44ce8996f66770b8cf3582a2f"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolNoSleeve1.png",
+          "sha256": "04edea396b2783a84638890579033765a353618bde97a3211569d93bcbdfca04"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolNoSleeve2.png",
+          "sha256": "0b80818579d5dcb04701d15401143ab36ebea5c70651160333cd2aaa8dd741d0"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolNoSleeve3.png",
+          "sha256": "95464b76ec5274ed3ec8f11bc9f5148edfca991ef549e200b65aeb6ebbd46f57"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolNoSleeve4.png",
+          "sha256": "cc6a930df55fa05313928d48124473202347fbbbfdc086c1126c31ff8b931c47"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolNoSleeve5.png",
+          "sha256": "85923ccc45668fd075c6234bb0b1866c12cbd40d871f4235a64133ea3fe6111d"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolNoSleeve6.png",
+          "sha256": "ca0271cc5cee00d33aec0618bc1740be512b756c0a3d55af095f72891bc73340"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolNoSleeve7.png",
+          "sha256": "add79e69b778011c2d38b00573f57e94060766e13c019d7dbf330805c82473a0"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolNoSleeve8.png",
+          "sha256": "0b13f9c82ce89d1fa5c2dc53fcd483a3de190e83a11d856eeee532dacb6e0462"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolPants1.png",
+          "sha256": "466022b1858898b038da43f06edc32ed488f5bc6e30a375eca0046d05bebe12b"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolPants2.png",
+          "sha256": "6396006b52dd4eb53fb50c3d4eed224d32b258d1811a8d9041d9d90c3091457f"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolPants3.png",
+          "sha256": "e8804fd6d3538208d0d795237031c8748c2c8eca9bdd3fff542f928360ffa0a5"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolPants4.png",
+          "sha256": "77fef859f3905c1265c6ece6d8afffb6ea76748f28444ed96437f7135d846f1a"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolPants5.png",
+          "sha256": "b322a1fdb8c7cc04368ecc4d9ef30f822dc3d7d43c1707bf20de1ffe0d91b3eb"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolPants6.png",
+          "sha256": "4c6ea2dd72e31895c9d1618add6ec22f24b396f118a8db5f5b3c983d25f0c353"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolPants7.png",
+          "sha256": "adaec69dda582cbaa93943d81238d8ba0b10bd07db9b83b70923004787d21f59"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolPants8.png",
+          "sha256": "5b63498708ae082d7a3f0f3679b8c356401b28f207941f6dd06eb594856845b6"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolShirt1.png",
+          "sha256": "f37d6f2e9d0a971c9e073930dfc7f8593ec5775f792011c06426f43c13a88cb3"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolShirt2.png",
+          "sha256": "aa678769f406fbcb96122d3442a0e406d3ef0c158fefbb7094690237976d3cf9"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolShirt3.png",
+          "sha256": "7e751638b515d289ee57ea1c4326a9905902f0beb050fc5e2ebeb37ba2df30cd"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolShirt4.png",
+          "sha256": "00d030cd7057c011c7670582d17590803f56dc3ae557a6828b9c010b79f6c692"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolShirt5.png",
+          "sha256": "2ac6a9401cbd2c0b3a6decbc4b64b8cb4b0a9ce781afd2a99167a82fa86846d5"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolShirt6.png",
+          "sha256": "d500d4dc81b048b21dfa789d07e1a61b097512a1fc543eb0fe6297813795be00"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolShirt7.png",
+          "sha256": "88d25139d587ebd90b6e6c1661c0720a71a83daab48362cbbbf3e5a2766de0ac"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolShirt8.png",
+          "sha256": "42d06bd3c5aac3ff20654ba621abfaf9552091f60f6f9667220c402a836f0ee6"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolSkirt1.png",
+          "sha256": "542b41899fbf54f5cfaa9cab166120ac0a2ad50a70ca326a45290feb1cf7a195"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolSkirt2.png",
+          "sha256": "02616394f96e67ff6640dfe1893149af788673f9e95a1c729b28a165d7b35a4e"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolSkirt3.png",
+          "sha256": "ad7412862c52ea508d56eedc453087c1b7f16b5949a170e5c63a3f58cd74e13b"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolSkirt4.png",
+          "sha256": "13b77c063d561173ffb8171d81dae4da59cfd4956c1884788f061e693a0428ed"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolSkirt5.png",
+          "sha256": "9e59438be56a5a2f8bec674676674c4c9b0c18e0861597eaeeb893d878f30cfb"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolSkirt6.png",
+          "sha256": "574e6d6606113ec27d7a1875ca07a029899dd1c2495ce30cd140a121a1ad8a8e"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolSkirt7.png",
+          "sha256": "8897bd06af6f330b212ddde3020e5cb464572fb126b856f354b7305c6bf0b277"
+        },
+        {
+          "path": "common/media/textures/Item_MZWoolSkirt8.png",
+          "sha256": "d59ec0da61256f8508a2785a73b8c68247a0f329c02f503089cdeb11c40254aa"
+        },
+        {
+          "path": "common/media/textures/Item_MetalSabatons.png",
+          "sha256": "1a9400ba214db88e5d143a550937d4798a11d0ab2badea2c70c51b37d5adaa70"
+        },
+        {
+          "path": "common/media/textures/Item_OrnateBreastplate.png",
+          "sha256": "84b9627781b2802364f1ec11b3efeff799d4544b32b326429ce73ae80319a77d"
+        },
+        {
+          "path": "common/media/textures/Item_PointHeaterShield.png",
+          "sha256": "e82cee6756317b7710a9db857f5ecf75729ba34d7a1ec2c337a2c0cf38ca8ed3"
+        },
+        {
+          "path": "common/media/textures/Item_PoleAxeHead.png",
+          "sha256": "127d5432430f42e6a5f7be74ad5984723a17448d58b6ac43ef30bfcfc485fd6e"
+        },
+        {
+          "path": "common/media/textures/Item_RoundShield.png",
+          "sha256": "2fc1589923f4f5f9fa99e29cf8eeab459228617ba545b55b7120f070b6a0028b"
+        },
+        {
+          "path": "common/media/textures/Item_RoundedArmetHelm.png",
+          "sha256": "63e74328e483b1366bb87b0264c33aad63bdd12213bae48f8927476fa9aba8c2"
+        },
+        {
+          "path": "common/media/textures/Item_SalletHelm.png",
+          "sha256": "0c065ab7ad40c026e6baceadc96ba78f2844f4033cafe65156b47cd97bbcf1ff"
+        },
+        {
+          "path": "common/media/textures/Item_ShoulderArmor1.png",
+          "sha256": "af3193b315622387857bf670517ee65760a9dc180931e81cd3352a3969e74097"
+        },
+        {
+          "path": "common/media/textures/Item_ShoulderArmor2.png",
+          "sha256": "2b9931391e5b06222f7829db44ebed66919f35fbcdf85954d2e43a4bbd39ac69"
+        },
+        {
+          "path": "common/media/textures/Item_ShoulderArmor3.png",
+          "sha256": "ed2df5ad9d58bae747691a53a1187afef2d2e47b3a7fb2fb6911332edfb53e14"
+        },
+        {
+          "path": "common/media/textures/Item_Tabard1.png",
+          "sha256": "4316eb48f1e72c646a4f71442389b7d35cdfed6330b2f3f822ce2f4b8c9b266f"
+        },
+        {
+          "path": "common/media/textures/Item_Tabard2.png",
+          "sha256": "f38cb307877303e5f7ac204669467c23ec5123b2eedcd7e07145c2dd20f67cb2"
+        },
+        {
+          "path": "common/media/textures/Item_Tabard3.png",
+          "sha256": "7aaf50734b7dbbc1fce2c350944b5a8e5ea6c73cbf305d4153b07582de14f952"
+        },
+        {
+          "path": "common/media/textures/Item_Tabard4.png",
+          "sha256": "ef98609d7e06346f7ce237741e8e300286cc4743996a74ab96a79a5cac97dc19"
+        },
+        {
+          "path": "common/media/textures/Item_Tabard5.png",
+          "sha256": "ad0a057a103f4b59a7309ce727db354f17175506bdba6194a1bcef8d155e75c3"
+        },
+        {
+          "path": "common/media/textures/Item_Tabard6.png",
+          "sha256": "3a60d4fc42fa3be953aaebcc3d1ce778719e39430194a21c3d05f90bc0288648"
+        },
+        {
+          "path": "common/media/textures/Item_Tabard7.png",
+          "sha256": "e4a4795666789ebd7346e9fd52367f9d7d26f5df9f2b5f783b402552ea1e084d"
+        },
+        {
+          "path": "common/media/textures/Item_Tabard8.png",
+          "sha256": "6a3b1a1a7a0e625d40246ea9d0916bf8b2a0b85f193a3f7c289e959f65923edc"
+        },
+        {
+          "path": "common/media/textures/Item_WarHammerHead.png",
+          "sha256": "1c88c63dffb11ffc9a79aa4565c983672bd630cf3cb689d69f574fa8c4d558e7"
+        },
+        {
+          "path": "common/media/textures/Weapons/ArmingSwords.png",
+          "sha256": "37f28dedb80c7827881b8c6a1205c896996fe93a12e05e8fbdedf1b84cfe12c3"
+        },
+        {
+          "path": "common/media/textures/Weapons/BattleAxe.png",
+          "sha256": "cf6be200206bc85e6201264ae3ca5da59a704b52ada41d927eef18330f5e05ee"
+        },
+        {
+          "path": "common/media/textures/Weapons/Dagger.png",
+          "sha256": "defd88e2608f7baee2192202b685f9e0fc90384544b75292f695348d9e9b7889"
+        },
+        {
+          "path": "common/media/textures/Weapons/ExecutionerSword.png",
+          "sha256": "4c087f99d23590d7620fe86aec598589eea850c6ba8082f1c6b377728c6a95c8"
+        },
+        {
+          "path": "common/media/textures/Weapons/FlangedEveningstar.png",
+          "sha256": "3b474da29b500a323078a983b8ee8759e050ab8c5082e706c5fa21107884b535"
+        },
+        {
+          "path": "common/media/textures/Weapons/FlangedMorningstar.png",
+          "sha256": "e7614124dc75a4ccee00f95af0919d200c336ff90781b32a635d7f022a53cacf"
+        },
+        {
+          "path": "common/media/textures/Weapons/MedievalSpear.png",
+          "sha256": "f3633a8229c91b86706ced1f2835aa5335dc1dace2ad28fe767f7b77edf2d627"
+        },
+        {
+          "path": "common/media/textures/Weapons/MesserSword.png",
+          "sha256": "756fd328efa8d6df414e7bfb263fd57f9c89fce38d337fb35183b06105343d6a"
+        },
+        {
+          "path": "common/media/textures/Weapons/PoleAxe.png",
+          "sha256": "020dc30d7ffee6c1881150dfb7a0f73b59f27cd154b2ce462370410edce9f2c8"
+        },
+        {
+          "path": "common/media/textures/Weapons/Swords.png",
+          "sha256": "79dbab270a7d2b59535a600cc3616e9ae7cec68a6a3befcee42d6422618a9671"
+        },
+        {
+          "path": "common/media/textures/Weapons/Warhammer.png",
+          "sha256": "aaa142894ade3e0075090c753feed68a50de573cc9dd51b5dbc72fc6bc698562"
+        },
+        {
+          "path": "icons.config.json",
+          "sha256": "f5ec68e6ea0dcc1e371c878696dfcd91fa24c8e8360d156d7c1713149f9d9e34"
         }
       ]
     }

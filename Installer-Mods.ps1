@@ -28,7 +28,7 @@ function Test-ModFiles($Mod, $Path) {
     return $true
 }
 
-function Update-StatsHud($Path) {
+function Update-StatsHud($Path, $VisibilityFix) {
     $hud = Join-Path $Path 'common\media\lua\client\statsClient.lua'
     $source = [IO.File]::ReadAllText($hud)
     foreach ($stat in $statsNames.Keys) {
@@ -38,6 +38,13 @@ function Update-StatsHud($Path) {
     }
     $source = $source.Replace(('require "statLifeStyle"' + [string][char]13 + [char]10), '')
     $source = $source.Replace(('require "statLifeStyle"' + [string][char]10), '')
+    foreach ($edit in $VisibilityFix) {
+        $before = [string]$edit.before
+        if ($source.IndexOf($before, [StringComparison]::Ordinal) -lt 0) {
+            throw 'La version Workshop du HUD ne correspond plus au correctif de visibilite.'
+        }
+        $source = $source.Replace($before, [string]$edit.after)
+    }
     [IO.File]::WriteAllText($hud, $source, [Text.UTF8Encoding]::new($false))
 }
 
@@ -83,7 +90,7 @@ try {
             Copy-Item -LiteralPath $inputFile -Destination $outputFile
         }
 
-        if ($mod.id -eq 'simpleStatsUIB42') { Update-StatsHud $target }
+        if ($mod.id -eq 'simpleStatsUIB42') { Update-StatsHud $target $mod.visibilityFix }
         if (-not (Test-ModFiles $mod $target)) {
             throw "Le mod $($mod.folder) ne correspond plus a la version du serveur 42.21."
         }
