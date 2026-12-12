@@ -1,0 +1,32 @@
+# Mods Zomboid 42.21
+
+Installe les dix mods du serveur pour **Project Zomboid 42.21.0**. L’installateur récupère les fichiers publiés par leurs auteurs via Steam Workshop et les compare aux versions du serveur avant de les copier. Il installe aussi le correctif de carte et adapte le HUD de statistiques à la 42.21.
+
+## Installation sur Windows
+
+Ferme le jeu, télécharge le dépôt en ZIP depuis le bouton **Code**, puis extrais-le. Ouvre PowerShell dans le dossier extrait et lance cette commande.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Installer-Mods.ps1
+```
+
+Le script installe les mods dans `%USERPROFILE%\Zomboid\mods`. L’exécution ne demande pas les droits administrateur. Choisis ensuite la branche **42.21** et lance le jeu avec `-nosteam`.
+
+Si tu as déjà tous les éléments dans une bibliothèque Steam, tu peux passer son dossier Workshop à l’installateur.
+
+```powershell
+.\Installer-Mods.ps1 -WorkshopCache 'D:\SteamLibrary\steamapps\workshop\content\108600'
+```
+
+Si le Workshop fournit une nouvelle version d’un mod, le script signale une différence avant de toucher aux versions déjà installées.
+
+## Sources des mods
+
+- [Combat Text](https://steamcommunity.com/sharedfiles/filedetails/?id=2286124931)
+- Carte révélée 42.21
+- [Tactical Weapons](https://steamcommunity.com/sharedfiles/filedetails/?id=2324223029)
+- [Vanilla Vehicles Animated](https://steamcommunity.com/sharedfiles/filedetails/?id=3281755175), avec Pikamy’s Delighter, Snappy Doors, disable passenger rendering et window transparency BETA
+- [Srak Spike Defenses](https://steamcommunity.com/sharedfiles/filedetails/?id=3848527941)
+- [Simple Player Stats Bars](https://steamcommunity.com/sharedfiles/filedetails/?id=3388974146)
+
+Les fichiers des auteurs arrivent directement du Workshop. [Règles de The Indie Stone](https://projectzomboid.com/blog/modding-policy/)

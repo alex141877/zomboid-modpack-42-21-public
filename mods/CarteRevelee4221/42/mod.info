@@ -1,0 +1,3 @@
+name=Carte revelee en multijoueur (42.21)
+id=CarteRevelee4221
+description=Affiche toute la carte du monde en multijoueur lorsque MapAllKnown est active sur le serveur.
