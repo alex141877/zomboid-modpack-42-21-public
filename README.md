@@ -1,6 +1,6 @@
 # Mods Zomboid 42.21
 
-Installe les dix mods du serveur pour **Project Zomboid 42.21.0**. L’installateur récupère les fichiers publiés par leurs auteurs via Steam Workshop et les compare aux versions du serveur avant de les copier. Il installe aussi le correctif de carte et adapte le HUD de statistiques à la 42.21.
+Installe les onze mods du serveur pour **Project Zomboid 42.21.0**. L’installateur récupère les fichiers publiés par leurs auteurs via Steam Workshop et les compare aux versions du serveur avant de les copier. Il installe aussi le correctif de carte et adapte le HUD de statistiques à la 42.21.
 
 ## Installation sur Windows
 
@@ -28,5 +28,6 @@ Si le Workshop fournit une nouvelle version d’un mod, le script signale une di
 - [Vanilla Vehicles Animated](https://steamcommunity.com/sharedfiles/filedetails/?id=3281755175), avec Pikamy’s Delighter, Snappy Doors, disable passenger rendering et window transparency BETA
 - [Srak Spike Defenses](https://steamcommunity.com/sharedfiles/filedetails/?id=3848527941)
 - [Simple Player Stats Bars](https://steamcommunity.com/sharedfiles/filedetails/?id=3388974146)
+- [Antique Swords](https://steamcommunity.com/sharedfiles/filedetails/?id=3717809483) par Arlo.
 
 Les fichiers des auteurs arrivent directement du Workshop. [Règles de The Indie Stone](https://projectzomboid.com/blog/modding-policy/)

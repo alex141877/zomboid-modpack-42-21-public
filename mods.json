@@ -6737,6 +6737,90 @@
           "sha256": "1094a9b627c9bed75113e6705ba04b529a8b72a36f450d9672522686e53a187e"
         }
       ]
+    },
+    {
+      "id": "Antique Swords",
+      "folder": "[B42] Antique Swords",
+      "workshop": "3717809483",
+      "source": "[B42] Antique Swords",
+      "files": [
+        {
+          "path": "42/icon.png",
+          "sha256": "ea0308d4c591ac2034dfc2536d98278448294fee220f40eab905d2a8acec22ff"
+        },
+        {
+          "path": "42/media/lua/server/items/Distributions_Antique Swords.lua",
+          "sha256": "e6bafa67a8360b21e48c789cefed202015841a6227244beb938dc44b0baa795d"
+        },
+        {
+          "path": "42/media/models_X/Weapons/1Handed/Cavalry_Sabre.fbx",
+          "sha256": "ff8c214934c8bf499d7884237e6691ba390ecc6d8f7b5d0a8d971ad5e0e65796"
+        },
+        {
+          "path": "42/media/models_X/Weapons/1Handed/Infantry_Hanger.fbx",
+          "sha256": "98998619953e057d5ba4989b173c3c037d52a9877556d376ee0532c56536ab00"
+        },
+        {
+          "path": "42/media/models_X/Weapons/1Handed/Mameluke_Sabre.fbx",
+          "sha256": "7fa1e2423780d5f551ad210a879ba63efc8a5a200054f31bec4b0ab9c337edcb"
+        },
+        {
+          "path": "42/media/models_X/Weapons/1Handed/Officer’s_Sword.fbx",
+          "sha256": "475e7b9e945d35b411042cd667f55a0c82f57637101868017731d24c401901bc"
+        },
+        {
+          "path": "42/media/scripts/generated/Antique Swords_Items.txt",
+          "sha256": "2244f6035fd6c5cb868f53ef616e93748c3c47341500cce96560b7fa1d89b362"
+        },
+        {
+          "path": "42/media/scripts/generated/Antique Swords_Models.txt",
+          "sha256": "d5d519f7c2522619c1d4a04f27fe4bdf4708081a87fe1add50f8b63d41b42aca"
+        },
+        {
+          "path": "42/media/textures/Item_CavalrySabre.png",
+          "sha256": "80f73fb82920e3a8eb137401ea0b090dbcc2813fc6c2e215c238b36d65304619"
+        },
+        {
+          "path": "42/media/textures/Item_InfantryHanger.png",
+          "sha256": "5240b83de40d1256323ed7a9a58e00b4778f7e991215a4718daddd4700f5444f"
+        },
+        {
+          "path": "42/media/textures/Item_MamelukeSabre.png",
+          "sha256": "07b2420a34c6d2b844870781426f73b777f6f0cf4590a0776bee99561c2944dd"
+        },
+        {
+          "path": "42/media/textures/Item_Officer’sSword.png",
+          "sha256": "ea0308d4c591ac2034dfc2536d98278448294fee220f40eab905d2a8acec22ff"
+        },
+        {
+          "path": "42/media/textures/Weapons/1Handed/Cavalry_Sabre.png",
+          "sha256": "50b4fff5e5267dc58732f6dbd0ad83d82aa9bdddfd14f34c6f4030231b9f7a12"
+        },
+        {
+          "path": "42/media/textures/Weapons/1Handed/Infantry_Hanger.png",
+          "sha256": "7983bc60db17cba5f75efbd473faa3de38e631388c0ccc8648c894e9a4d72d64"
+        },
+        {
+          "path": "42/media/textures/Weapons/1Handed/Mameluke_Sabre.png",
+          "sha256": "0ccc489f2f11c44af74a79c8cf8bfca906b3b589fd0d54f4d79262d1b61868ac"
+        },
+        {
+          "path": "42/media/textures/Weapons/1Handed/Officer’s_Sword.png",
+          "sha256": "15b5382472776108a195551beead5b69b39434f22627a2964c7f7238ca954c08"
+        },
+        {
+          "path": "42/mod.info",
+          "sha256": "946ba94026db48865838101edc256f6319bb499b3c9ef63ef76ed64657382ccc"
+        },
+        {
+          "path": "42/poster.png",
+          "sha256": "7d16b843b2f1dad78fb4463e7be0442be8b5a5abb12da542100ccc700067482d"
+        },
+        {
+          "path": "mod.info",
+          "sha256": "759d936afe96763e116c640796a0fcdae245a1f10cf6d6577d52dbd30e0936ea"
+        }
+      ]
     }
   ]
 }
