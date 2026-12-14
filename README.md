@@ -1,6 +1,6 @@
 # Mods Zomboid 42.21
 
-Installe les 27 mods du serveur pour **Project Zomboid 42.21.0**. L’installateur récupère les fichiers publiés par leurs auteurs via Steam Workshop et les compare aux versions du serveur avant de les copier. Il installe aussi le correctif de carte et adapte le HUD de statistiques à la 42.21, avec la mémorisation des barres masquées.
+Installe les 28 mods du serveur pour **Project Zomboid 42.21.0**. L’installateur récupère les fichiers publiés par leurs auteurs via Steam Workshop et les compare aux versions du serveur avant de les copier. Il installe aussi le correctif de carte et adapte le HUD de statistiques à la 42.21, avec la mémorisation des barres masquées.
 
 ## Installation sur Windows
 
@@ -44,6 +44,7 @@ Si le Workshop fournit une nouvelle version d’un mod, le script signale une di
 - [Common Sense](https://steamcommunity.com/sharedfiles/filedetails/?id=3750253491)
 - [Better Sorting](https://steamcommunity.com/sharedfiles/filedetails/?id=3413005308)
 - [Has Been Read](https://steamcommunity.com/sharedfiles/filedetails/?id=2544353492)
-- [Multiplayer Bug Fixes](https://steamcommunity.com/sharedfiles/filedetails/?id=3627047348)
+- [Gurney Transport](https://steamcommunity.com/sharedfiles/filedetails/?id=3801382099)
+- [Show Wall Health](https://steamcommunity.com/sharedfiles/filedetails/?id=3002666175)
 
 Les fichiers des auteurs arrivent directement du Workshop. [Règles de The Indie Stone](https://projectzomboid.com/blog/modding-policy/)
